@@ -9,8 +9,11 @@ env/
 /build/
 /dist/
 !client/dist/
+# Node / Frontend
 node_modules/
 client/node_modules/
+.vite/
+client/.vite/
 develop-eggs/
 downloads/
 eggs/
