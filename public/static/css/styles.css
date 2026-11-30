@@ -1,25 +1,56 @@
+/* Enterprise Institutional Office Styling - Matching Theme */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --institutional-navy: #1e3a8a;
+    --institutional-blue: #2563eb;
+    --surface-white: #ffffff;
+    --surface-slate: #f8fafc;
+    --border-subtle: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+}
+
+body {
+    font-family: 'Inter', 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--surface-slate);
+}
+
+.font-mono, .tabular-nums, .metric-number {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-variant-numeric: tabular-nums;
+}
+
 .horizon-btn {
-    background-color: #f8fafc;
+    background-color: #ffffff;
     color: #475569;
-    border-color: #e2e8f0;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: all 0.15s ease-in-out;
 }
 
 .horizon-btn:hover {
     background-color: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
 }
 
 .active-horizon {
-    background-color: #ea580c !important;
+    background-color: #1e3a8a !important;
     color: #ffffff !important;
-    border-color: #ea580c !important;
-    box-shadow: 0 2px 4px rgba(234, 88, 12, 0.25);
+    border-color: #1e3a8a !important;
+    box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
 }
 
 .rank-card {
-    transition: all 0.2s ease-in-out;
+    transition: all 0.15s ease-in-out;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
 }
 
 .rank-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }

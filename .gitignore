@@ -5,9 +5,13 @@ __pycache__/
 *.so
 .Python
 env/
-build/
+# Build and Distribution
+/build/
+/dist/
+!client/dist/
+node_modules/
+client/node_modules/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/

@@ -42,9 +42,9 @@
         </a>
 
         <!-- Desktop Navigation Bar -->
-        <nav class="hidden xl:flex items-center space-x-1 bg-slate-100 p-1.5 rounded-xl border border-slate-200 text-xs font-bold">
+        <nav class="hidden xl:flex items-center space-x-1 bg-slate-100 p-1.5 rounded-lg border border-slate-200 text-xs font-semibold">
             {% for href, key, icon, label, perm in nav_items %}{% if not user or perm in perms %}
-            <a href="{{ href }}" class="px-3 py-1.5 rounded-lg transition-all flex items-center space-x-1.5 {% if active_page == key %}bg-white text-orange-600 shadow-sm{% else %}text-slate-600 hover:text-slate-900{% endif %}">
+            <a href="{{ href }}" class="px-3 py-1.5 rounded-md transition-all flex items-center space-x-1.5 {% if active_page == key %}bg-white text-blue-900 border border-slate-200 shadow-xs{% else %}text-slate-600 hover:text-slate-900{% endif %}">
                 <i class="fa-solid {{ icon }}"></i><span>{{ label }}</span>
             </a>
             {% endif %}{% endfor %}
@@ -52,26 +52,26 @@
 
         <!-- Right Side: Health, User, Mobile Menu -->
         <div class="flex items-center space-x-2">
-            <div id="systemStatusDot" class="hidden 2xl:flex items-center space-x-2 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200">
+            <div id="systemStatusDot" class="hidden 2xl:flex items-center space-x-2 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-200 font-mono">
                 <span class="w-2 h-2 rounded-full bg-slate-300" id="statusDot"></span>
                 <span id="statusLabel" class="font-medium text-[11px]">Connecting…</span>
             </div>
 
             {% if user %}
-            <a href="/account" title="My account" class="flex items-center space-x-2 pl-1.5 pr-3 py-1 rounded-full border {% if active_page == 'account' %}border-orange-300 bg-orange-50{% else %}border-slate-200 bg-white hover:bg-slate-50{% endif %}">
-                <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-[11px] font-black flex items-center justify-center">{{ (user.full_name or user.username)[:1] | upper }}</span>
+            <a href="/account" title="My account" class="flex items-center space-x-2 pl-1.5 pr-3 py-1 rounded-md border {% if active_page == 'account' %}border-blue-300 bg-blue-50{% else %}border-slate-200 bg-white hover:bg-slate-50{% endif %}">
+                <span class="w-7 h-7 rounded-md bg-blue-950 text-white text-[11px] font-bold flex items-center justify-center font-mono">{{ (user.full_name or user.username)[:1] | upper }}</span>
                 <span class="hidden sm:flex flex-col leading-tight">
-                    <span class="text-xs font-bold text-slate-800 max-w-[10rem] truncate">{{ user.full_name or user.username }}</span>
-                    <span class="text-[10px] font-semibold text-orange-600 uppercase tracking-wider">{{ user.role_label }}</span>
+                    <span class="text-xs font-semibold text-slate-800 max-w-[10rem] truncate">{{ user.full_name or user.username }}</span>
+                    <span class="text-[10px] font-mono font-medium text-blue-800 uppercase tracking-wider">{{ user.role_label }}</span>
                 </span>
             </a>
-            <button onclick="logout()" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-slate-200">
+            <button onclick="logout()" title="Sign out" class="p-2 rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-slate-200">
                 <i class="fa-solid fa-right-from-bracket text-sm"></i>
             </button>
             {% endif %}
 
             <!-- Mobile Menu Button -->
-            <button onclick="toggleMobileNav()" class="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 border border-slate-200" aria-label="Menu">
+            <button onclick="toggleMobileNav()" class="xl:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100 border border-slate-200" aria-label="Menu">
                 <i class="fa-solid fa-bars text-sm"></i>
             </button>
         </div>
@@ -80,13 +80,13 @@
     <!-- Mobile Navigation Dropdown -->
     <div id="mobileNavMenu" class="hidden xl:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-semibold">
         {% for href, key, icon, label, perm in nav_items %}{% if not user or perm in perms %}
-        <a href="{{ href }}" class="block px-3 py-2 rounded-lg {% if active_page == key %}bg-orange-50 text-orange-600{% else %}text-slate-600 hover:bg-slate-50{% endif %}">
+        <a href="{{ href }}" class="block px-3 py-2 rounded-md {% if active_page == key %}bg-blue-50 text-blue-900{% else %}text-slate-600 hover:bg-slate-50{% endif %}">
             <i class="fa-solid {{ icon }} w-5"></i> {{ label }}
         </a>
         {% endif %}{% endfor %}
         {% if user %}
-        <a href="/account" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50"><i class="fa-solid fa-user w-5"></i> My Account</a>
-        <button onclick="logout()" class="w-full text-left px-3 py-2 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-right-from-bracket w-5"></i> Sign out</button>
+        <a href="/account" class="block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-50"><i class="fa-solid fa-user w-5"></i> My Account</a>
+        <button onclick="logout()" class="w-full text-left px-3 py-2 rounded-md text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-right-from-bracket w-5"></i> Sign out</button>
         {% endif %}
     </div>
 </header>

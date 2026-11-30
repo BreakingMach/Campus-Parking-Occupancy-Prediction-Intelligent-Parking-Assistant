@@ -5,64 +5,64 @@
 {% block content %}
 <section class="space-y-6">
     <!-- Hero Banner -->
-    <div class="bg-gradient-to-r from-orange-600 to-amber-500 rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-lg p-6 text-white shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-            <span class="inline-block bg-white/20 text-white text-xs px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider mb-2">Forecast-based parking guidance</span>
-            <h2 class="text-2xl font-black">{% if user %}Hi {{ (user.full_name or user.username).split(' ')[0] }}, here's where to park.{% else %}Plan Ahead. Avoid Deadlock. Walk Less.{% endif %}</h2>
-            <p class="text-orange-100 text-sm max-w-xl mt-1">Grounds nearest to your block, ranked by walking distance and forecast occupancy across 12 LPU parking grounds.</p>
-            <div id="homeBlockChip" class="hidden mt-3 inline-flex items-center space-x-2 bg-white/15 border border-white/20 px-3 py-1.5 rounded-full text-xs font-semibold">
-                <i class="fa-solid fa-building-columns"></i><span id="homeBlockChipText"></span>
+            <span class="inline-block bg-blue-950/80 text-blue-300 border border-blue-800 text-xs px-2.5 py-0.5 rounded font-mono font-medium uppercase tracking-wider mb-2">ML Predictive Dispatch</span>
+            <h2 class="text-xl font-bold tracking-tight">{% if user %}Welcome, {{ (user.full_name or user.username).split(' ')[0] }}. Parking Dispatch Telemetry{% else %}Campus Parking Occupancy Prediction Assistant{% endif %}</h2>
+            <p class="text-slate-300 text-xs max-w-xl mt-1">Grounds nearest to your academic block, ranked by walking distance and real-time forecast occupancy across 12 monitored grounds.</p>
+            <div id="homeBlockChip" class="hidden mt-3 inline-flex items-center space-x-2 bg-slate-800 border border-slate-700 px-3 py-1 rounded text-xs font-mono">
+                <i class="fa-solid fa-building-columns text-blue-400"></i><span id="homeBlockChipText"></span>
             </div>
         </div>
-        <div id="heroCameraStatus" class="flex items-center space-x-2 bg-black/25 px-4 py-2 rounded-xl text-sm border border-white/10 backdrop-blur-sm">
-            <span id="heroDot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-            <span id="heroStatusText" class="font-medium">12 grounds · checking data…</span>
+        <div id="heroCameraStatus" class="flex items-center space-x-2 bg-slate-950/80 px-3 py-1.5 rounded-md text-xs font-mono border border-slate-800">
+            <span id="heroDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="heroStatusText" class="font-medium text-slate-300">12 grounds · telemetry active</span>
         </div>
     </div>
 
     <!-- Where the numbers come from (shown whenever they are not live camera counts) -->
-    <div id="dataModeBanner" class="hidden text-sm rounded-xl px-4 py-3 border flex items-start space-x-2.5" role="status">
-        <i id="dataModeIcon" class="fa-solid fa-circle-info mt-0.5"></i>
-        <p id="dataModeText"></p>
+    <div id="dataModeBanner" class="hidden text-xs rounded-md px-4 py-2.5 border flex items-start space-x-2.5 bg-blue-50 border-blue-200 text-blue-900" role="status">
+        <i id="dataModeIcon" class="fa-solid fa-circle-info mt-0.5 text-blue-700"></i>
+        <p id="dataModeText" class="font-mono text-[11px]"></p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Controls Column -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-            <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center space-x-2">
-                <i class="fa-solid fa-location-dot text-orange-600"></i>
+        <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-5">
+            <h3 class="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-3 flex items-center space-x-2">
+                <i class="fa-solid fa-location-dot text-blue-900"></i>
                 <span>Arrival Preferences</span>
             </h3>
 
             <div>
-                <label for="destinationSelect" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Heading to</label>
-                <select id="destinationSelect" onchange="fetchRecommendations()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="destinationSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Destination Block</label>
+                <select id="destinationSelect" onchange="fetchRecommendations()" class="w-full bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-xs font-medium focus:ring-1 focus:ring-blue-900 focus:outline-none">
                     {% if user and user.home_block %}<option value="">My home block</option>{% else %}<option value="Block_26_CSE">Block 26 (School of CSE)</option>{% endif %}
                 </select>
                 <p id="destinationHint" class="text-[11px] text-slate-500 mt-1.5">
-                    {% if user and not user.home_block %}No home block on your profile. <a href="/account" class="font-bold text-orange-600 hover:underline">Set one</a> to get your nearest grounds automatically.{% endif %}
+                    {% if user and not user.home_block %}No home block set. <a href="/account" class="font-semibold text-blue-800 hover:underline">Set home block</a> for automatic nearest-ground suggestions.{% endif %}
                 </p>
             </div>
 
             <div>
-                <div class="flex items-baseline justify-between mb-1.5">
-                    <label for="etaSlider" class="block text-xs font-bold text-slate-600 uppercase tracking-wider">Arriving in</label>
-                    <span id="etaLabel" class="text-sm font-black text-orange-600">15 min</span>
+                <div class="flex items-baseline justify-between mb-1.5 font-mono text-xs">
+                    <label for="etaSlider" class="block font-semibold uppercase tracking-wider text-slate-600">Arriving in</label>
+                    <span id="etaLabel" class="font-bold text-blue-900">15 min</span>
                 </div>
-                <input id="etaSlider" type="range" min="5" max="120" step="5" value="15" class="w-full accent-orange-600" aria-describedby="etaHelp">
-                <div class="grid grid-cols-4 gap-2 mt-2">
-                    <button onclick="setHorizon(5)" class="horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-h="5">Now</button>
-                    <button onclick="setHorizon(15)" class="horizon-btn active-horizon py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-h="15">15 min</button>
-                    <button onclick="setHorizon(30)" class="horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-h="30">30 min</button>
-                    <button onclick="setHorizon(60)" class="horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-h="60">1 hour</button>
+                <input id="etaSlider" type="range" min="5" max="120" step="5" value="15" class="w-full accent-blue-900" aria-describedby="etaHelp">
+                <div class="grid grid-cols-4 gap-2 mt-2 font-mono">
+                    <button onclick="setHorizon(5)" class="horizon-btn py-1.5 rounded text-[11px] font-medium border transition-all text-center" data-h="5">Now</button>
+                    <button onclick="setHorizon(15)" class="horizon-btn active-horizon py-1.5 rounded text-[11px] font-medium border transition-all text-center" data-h="15">15 min</button>
+                    <button onclick="setHorizon(30)" class="horizon-btn py-1.5 rounded text-[11px] font-medium border transition-all text-center" data-h="30">30 min</button>
+                    <button onclick="setHorizon(60)" class="horizon-btn py-1.5 rounded text-[11px] font-medium border transition-all text-center" data-h="60">1 hour</button>
                 </div>
                 <div class="mt-3">
-                    <span class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Or arrive at</span>
-                    <div class="grid grid-cols-3 gap-2" role="group" aria-label="Arrival time">
-                        <button onclick="setArrivalTime('09:00')" class="clock-btn horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-t="09:00">9 AM</button>
-                        <button onclick="setArrivalTime('13:00')" class="clock-btn horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-t="13:00">1 PM</button>
-                        <button onclick="setArrivalTime('17:00')" class="clock-btn horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-t="17:00">5 PM</button>
-                        <button onclick="setArrivalTime('18:00')" class="clock-btn horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-t="18:00">6 PM</button>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Or Target Arrival Time</span>
+                    <div class="grid grid-cols-3 gap-2 font-mono" role="group" aria-label="Arrival time">
+                        <button onclick="setArrivalTime('09:00')" class="clock-btn horizon-btn py-1.5 rounded text-[11px] font-medium border transition-all text-center" data-t="09:00">9 AM</button>
+                        <button onclick="setArrivalTime('13:00')" class="clock-btn horizon-btn py-1.5 rounded text-[11px] font-medium border transition-all text-center" data-t="13:00">1 PM</button>
+                        <button onclick="setArrivalTime('17:00')" class="clock-btn horizon-btn py-1.5 rounded text-[11px] font-medium border transition-all text-center" data-t="17:00">5 PM</button>
+                        <button onclick="setArrivalTime('18:00')" class="clock-btn horizon-btn py-1.5 rounded text-[11px] font-medium border transition-all text-center" data-t="18:00">6 PM</button>
                         <button onclick="setArrivalTime('19:00')" class="clock-btn horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-t="19:00">7 PM</button>
                         <button onclick="setArrivalTime('20:00')" class="clock-btn horizon-btn py-1.5 rounded-lg text-[11px] font-bold border transition-all text-center" data-t="20:00">8 PM</button>
                     </div>

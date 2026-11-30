@@ -178,7 +178,26 @@ python -m experiments.replay_recommendations --tune  # choose ranker weights on 
 python -m experiments.replay_recommendations         # slot finding rate on holdout test set
 ```
 
-### 4. Run Automated Test Suite
+### 4. Launch Web Application & API Server
+```bash
+# Option A: Unified FastAPI full-stack server (serves ML backend + compiled React 3D SPA)
+python -m uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+
+# Option B: Frontend React dev server with Hot Module Reloading
+npm run dev # or cd client && npm run dev (runs on http://localhost:3000)
+```
+Everyone signs in at `/login` (featuring interactive 3D shader canvas via Three.js and quick demo role selection; see [`docs/ACCESS_CONTROL.md`](docs/ACCESS_CONTROL.md)); each role sees only its permitted pages.
+- **Driver Assistant**: `http://localhost:8000/` (or `http://localhost:3000/` in dev; arrival-time horizon buttons, chance of a free bay, walking distance matrix, computed dispatch tips).
+- **Admin Command Center**: `http://localhost:8000/admin` (Real-time occupancy charts, KPI telemetry ribbon, barrier override actions).
+- **Vision & ROI Studio**: `http://localhost:8000/vision` (Live webcam stream, interactive polygon/box ROI drawing, dual-model YOLO benchmarking).
+- **Model Analytics & XAI**: `http://localhost:8000/analytics` (Holdout benchmark comparisons, SHAP attribution, lecture bell inflection rush analysis).
+- **Campus Topology & Directory**: `http://localhost:8000/zones` (Live 12-zone congestion grid, grounds directory and walking connections).
+- **Interactive REST Swagger**: `http://localhost:8000/docs`.
+
+### 5. Deploy
+See [`docs/deployment.md`](docs/deployment.md): **Vercel** (`pyproject.toml`, `vercel.json`, static assets in `public/`), a Render blueprint (`render.yaml`) or Docker. YOLO runs in the browser, so the hosted build needs no vision libraries.
+
+### 6. Run Automated Test Suite
 ```bash
 pytest tests/ -v
 ```
