@@ -139,7 +139,7 @@ function renderDataMode(mode) {
     if (!banner) return;
     const m = msgs[mode];
     if (!m) { banner.classList.add('hidden'); return; }
-    banner.className = `text-sm rounded-xl px-4 py-3 border flex items-start space-x-2.5 ${m[0]}`;
+    banner.className = `text-sm rounded-md px-4 py-3 border flex items-start space-x-2.5 ${m[0]}`;
     document.getElementById('dataModeIcon').className = `fa-solid ${m[1]} mt-0.5`;
     document.getElementById('dataModeText').textContent = m[2];
 }
@@ -238,8 +238,8 @@ async function fetchRecommendations(silent) {
     const list = document.getElementById('recommendationsList');
     if (list && !silent) {
         list.innerHTML = `
-            <div class="p-10 text-center text-slate-400 bg-white rounded-2xl border border-slate-100">
-                <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-orange-600"></i>
+            <div class="p-10 text-center text-slate-400 bg-white/95 backdrop-blur-md rounded-lg border border-slate-100">
+                <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-blue-900"></i>
                 <p class="text-sm">Finding the nearest grounds to ${escH(label)} (+${currentHorizon}m)…</p>
             </div>`;
     }
@@ -260,7 +260,7 @@ async function fetchRecommendations(silent) {
         // A real answer from the server (not signed in, no home block, unknown block…): show it.
         const body = await res.json().catch(() => ({}));
         if (list && res.status !== 401) {
-            list.innerHTML = `<div class="p-8 text-center bg-white rounded-2xl border border-amber-200 text-amber-800 text-sm">
+            list.innerHTML = `<div class="p-8 text-center bg-white/95 backdrop-blur-md rounded-lg border border-amber-200 text-amber-800 text-sm">
                 <i class="fa-solid fa-circle-info text-xl mb-2 text-amber-500"></i>
                 <p>${escH(typeof body.detail === 'string' ? body.detail : 'Could not get recommendations.')}</p></div>`;
         }
@@ -324,7 +324,7 @@ function renderRecommendations(data) {
 
         if (blocked) {
             return `
-        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 opacity-80">
+        <div class="bg-slate-50 rounded-lg border border-slate-200 p-4 opacity-80">
             <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                 <div class="flex items-start space-x-3">
                     <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-ban"></i></span>
@@ -341,16 +341,16 @@ function renderRecommendations(data) {
         }
 
         return `
-        <div class="bg-white rounded-2xl border ${isBest ? 'border-orange-500 ring-2 ring-orange-100 shadow-md' : 'border-slate-200 shadow-sm'} p-4 transition-all hover:border-orange-300">
+        <div class="bg-white/95 backdrop-blur-md rounded-lg border ${isBest ? 'border-blue-800 ring-2 ring-blue-100 shadow-md' : 'border-slate-200 shadow-sm'} p-4 transition-all hover:border-blue-300">
             <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                 <div class="flex items-start space-x-3">
-                    <span class="w-7 h-7 rounded-full ${isBest ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600'} font-black text-xs flex items-center justify-center shrink-0">
+                    <span class="w-7 h-7 rounded-full ${isBest ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-600'} font-black text-xs flex items-center justify-center shrink-0">
                         ${idx + 1}
                     </span>
                     <div>
                         <div class="flex items-center space-x-2">
                             <h4 class="font-bold text-slate-900 text-sm">${escH(z.name)}</h4>
-                            ${isBest ? '<span class="text-[10px] font-black uppercase tracking-wider bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">Top Pick</span>' : ''}
+                            ${isBest ? '<span class="text-[10px] font-black uppercase tracking-wider bg-blue-100 text-blue-900 px-2 py-0.5 rounded-full">Top Pick</span>' : ''}
                             ${SOURCE_BADGE[z.count_source] ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${SOURCE_BADGE[z.count_source][0]}">${SOURCE_BADGE[z.count_source][1]}</span>` : ''}
                         </div>
                         <p class="text-xs text-slate-500 font-medium">${escH(z.category)}${z.confidence && CONF_LABEL[z.confidence] ? ' · ' + CONF_LABEL[z.confidence] : ''}</p>
@@ -364,7 +364,7 @@ function renderRecommendations(data) {
                     </span>
                     <button onclick="dispatchToZone('${z.zone_id}', '${z.name.replace(/'/g, "\\\'")}')" 
                         id="btnNav_${z.zone_id}"
-                        class="px-2.5 py-1 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-xs font-bold transition-all shadow-xs flex items-center space-x-1">
+                        class="px-2.5 py-1 bg-blue-900 hover:bg-blue-800 text-white rounded-lg text-xs font-bold transition-all shadow-xs flex items-center space-x-1">
                         <i class="fa-solid fa-location-arrow text-[10px]"></i>
                         <span>Navigate</span>
                     </button>

@@ -6,14 +6,10 @@ __pycache__/
 .Python
 env/
 # Build and Distribution
-/build/
-/dist/
-!client/dist/
-# Node / Frontend
+build/
+dist/
 node_modules/
-client/node_modules/
 .vite/
-client/.vite/
 develop-eggs/
 downloads/
 eggs/

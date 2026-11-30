@@ -1,4 +1,4 @@
-import{r as m,j as L}from"./index-CKFFyZBH.js";const U=`
+import{r as m,j as L}from"../scene.js";const U=`
         attribute vec2 position;
         void main() {
           gl_Position = vec4(position, 0.0, 1.0);

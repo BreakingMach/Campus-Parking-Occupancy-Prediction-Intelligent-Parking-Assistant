@@ -22,7 +22,7 @@ function showShapTab(tabName) {
         if (!btn || !view) return;
 
         if (key === tabName) {
-            btn.className = 'shap-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white transition-colors';
+            btn.className = 'shap-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-900 text-white transition-colors';
             view.classList.remove('hidden');
         } else {
             btn.className = 'shap-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors';
@@ -107,10 +107,10 @@ function renderBenchmarkChart(models) {
     const inflectionMaes = regModels.map(m => m.Inflection_MAE || null);
 
     const colors = regModels.map(m => {
-        if (m.Model.includes('XGBoost')) return '#ea580c';
+        if (m.Model.includes('XGBoost')) return '#1e3a8a';
         if (m.Model.includes('Random Forest')) return '#10b981';
         if (m.Model.includes('Ridge')) return '#3b82f6';
-        if (m.Model.includes('Seasonal')) return '#f59e0b';
+        if (m.Model.includes('Seasonal')) return '#64748b';
         return '#94a3b8';
     });
 
@@ -176,8 +176,8 @@ function renderMetricsTable(models) {
         const isVal = split === 'Validation';
         
         return `
-        <tr class="hover:bg-slate-50 transition-colors ${isXgb ? 'bg-orange-50/40' : ''}">
-            <td class="px-4 py-3 font-bold ${isXgb ? 'text-orange-700' : 'text-slate-900'}">${m.Model}</td>
+        <tr class="hover:bg-slate-50 transition-colors ${isXgb ? 'bg-blue-50/50' : ''}">
+            <td class="px-4 py-3 font-bold ${isXgb ? 'text-blue-900' : 'text-slate-900'}">${m.Model}</td>
             <td class="px-4 py-3 font-mono font-medium">${m.Horizon}</td>
             <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${isVal ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">${split}</span></td>
             <td class="px-4 py-3 font-bold ${isXgb ? 'text-emerald-700' : 'text-slate-700'}">${m.MAE !== null && m.MAE !== undefined ? m.MAE : '—'}</td>
@@ -193,8 +193,8 @@ document.addEventListener('DOMContentLoaded', loadModelMetrics);
 
 /* ---------------------------------------------------------------- Heatmap */
 function heatColor(v) {
-    // 0 -> near white, 0.5 -> orange, 1 -> deep red
-    const stops = [[0, [248, 250, 252]], [0.4, [253, 186, 116]], [0.75, [234, 88, 12]], [1.05, [185, 28, 28]]];
+    // 0 -> slate, 0.75 -> institutional blue, 1 -> crimson
+    const stops = [[0, [248, 250, 252]], [0.4, [147, 197, 253]], [0.75, [30, 58, 138]], [1.05, [185, 28, 28]]];
     const x = Math.min(Math.max(v, 0), 1.05);
     for (let i = 1; i < stops.length; i++) {
         if (x <= stops[i][0]) {
@@ -228,7 +228,7 @@ async function loadHeatmap(kind, day) {
     document.querySelectorAll('.hm-tab').forEach(b => {
         const on = b.dataset.kind === kind && (kind === 'forecast' || b.dataset.day === day);
         b.className = 'hm-tab px-3 py-1.5 rounded-lg text-xs font-bold border ' +
-            (on ? 'bg-orange-600 text-white border-orange-600' : 'bg-white text-slate-600 border-slate-200 hover:border-orange-300');
+            (on ? 'bg-blue-900 text-white border-blue-900' : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300');
     });
 }
 
@@ -236,7 +236,7 @@ async function loadHeatmap(kind, day) {
 function sparkline(vals) {
     const w = 120, h = 24, pts = vals.map((v, i) =>
         `${(i / 23 * w).toFixed(1)},${(h - Math.min(v, 1.1) / 1.1 * h).toFixed(1)}`).join(' ');
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="inline-block"><polyline fill="none" stroke="#ea580c" stroke-width="1.6" points="${pts}"/></svg>`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="inline-block"><polyline fill="none" stroke="#1e3a8a" stroke-width="1.6" points="${pts}"/></svg>`;
 }
 
 async function loadOutlook() {

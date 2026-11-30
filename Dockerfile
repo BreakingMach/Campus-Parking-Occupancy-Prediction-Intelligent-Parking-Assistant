@@ -50,7 +50,6 @@ COPY --chown=appuser:appgroup configs/ ./configs/
 COPY --chown=appuser:appgroup data_collection/ ./data_collection/
 COPY --chown=appuser:appgroup features/ ./features/
 COPY --chown=appuser:appgroup frontend/ ./frontend/
-COPY --chown=appuser:appgroup client/dist/ ./client/dist/
 COPY --chown=appuser:appgroup public/ ./public/
 COPY --chown=appuser:appgroup recommendation/ ./recommendation/
 COPY --chown=appuser:appgroup utils/ ./utils/

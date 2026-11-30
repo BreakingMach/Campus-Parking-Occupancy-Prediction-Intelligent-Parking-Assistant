@@ -1,56 +1,107 @@
-/* Enterprise Institutional Office Styling - Matching Theme */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap");
 
-:root {
-    --institutional-navy: #1e3a8a;
-    --institutional-blue: #2563eb;
-    --surface-white: #ffffff;
-    --surface-slate: #f8fafc;
+@layer base {
+  :root {
+    --surface-primary: #ffffff;
+    --surface-secondary: #f8fafc;
     --border-subtle: #e2e8f0;
     --text-primary: #0f172a;
     --text-secondary: #475569;
+    --accent-primary: #1e3a8a;
+    --accent-secondary: #2563eb;
+    --state-available: #059669;
+    --state-filling: #d97706;
+    --state-full: #dc2626;
+  }
+
+  html,
+  body {
+    font-family: "Inter", "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #030304;
+    color: #0f172a;
+  }
 }
 
-body {
-    font-family: 'Inter', 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--text-primary);
-    background-color: var(--surface-slate);
+.font-mono,
+.tabular-nums {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-.font-mono, .tabular-nums, .metric-number {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-    font-variant-numeric: tabular-nums;
+/* Mandatory full-viewport @designcodeio/threeui ambient shader layer */
+#shader-bg-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: auto;
+  overflow: hidden;
+  background: #030304;
+}
+
+.shader-frame {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: auto;
+  background: #030304;
 }
 
 .horizon-btn {
-    background-color: #ffffff;
-    color: #475569;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    font-family: 'IBM Plex Mono', monospace;
-    transition: all 0.15s ease-in-out;
-}
-
-.horizon-btn:hover {
-    background-color: #f1f5f9;
-    color: #0f172a;
-    border-color: #cbd5e1;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .active-horizon {
-    background-color: #1e3a8a !important;
-    color: #ffffff !important;
-    border-color: #1e3a8a !important;
-    box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
+  background-color: #1e3a8a !important;
+  color: #ffffff !important;
+  border-color: #1e3a8a !important;
 }
 
 .rank-card {
-    transition: all 0.15s ease-in-out;
-    border-radius: 8px;
-    border: 1px solid #e2e8f0;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 .rank-card:hover {
-    border-color: #93c5fd;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  border-color: #93c5fd;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes autofill-highlight {
+  0% {
+    background-color: #dbeafe;
+    border-color: #2563eb;
+  }
+  100% {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+  }
+}
+
+.input-autofill-flash {
+  animation: autofill-highlight 0.7s ease-out;
+}
+
+/* Institutional subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.6);
 }

@@ -62,18 +62,18 @@
                 <td class="px-4 py-2.5 font-mono font-bold text-slate-900 whitespace-nowrap">${esc(c.camera_id)}</td>
                 <td class="px-4 py-2.5">${esc(c.zone_name)}</td>
                 <td class="px-4 py-2.5">
-                    <select data-field="source_type" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-orange-500">
+                    <select data-field="source_type" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-blue-900">
                         ${SOURCE_TYPES.map(t => `<option value="${t}" ${t === c.source_type ? 'selected' : ''}>${t}</option>`).join('')}
                     </select>
                 </td>
                 <td class="px-4 py-2.5">
-                    <input data-field="source_url" value="${esc(c.source_url || '')}" maxlength="500" placeholder="rtsp://… or https://…" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-orange-500">
+                    <input data-field="source_url" value="${esc(c.source_url || '')}" maxlength="500" placeholder="rtsp://… or https://…" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-blue-900">
                 </td>
-                <td class="px-4 py-2.5"><input data-field="enabled" type="checkbox" class="w-4 h-4 accent-orange-600" ${c.enabled ? 'checked' : ''} aria-label="Enabled"></td>
+                <td class="px-4 py-2.5"><input data-field="enabled" type="checkbox" class="w-4 h-4 accent-blue-900" ${c.enabled ? 'checked' : ''} aria-label="Enabled"></td>
                 <td class="px-4 py-2.5">${c.active_roi_version ? `<span class="font-mono font-bold text-emerald-700">v${c.active_roi_version}</span> <span class="text-slate-400">(${c.active_roi_points} pts)</span>` : '<span class="text-slate-400">Full frame</span>'}</td>
                 <td class="px-4 py-2.5 text-right whitespace-nowrap">
-                    <button data-save class="px-2.5 py-1 bg-slate-900 hover:bg-orange-600 text-white rounded-lg font-bold">Save</button>
-                    <button data-edit-roi class="px-2.5 py-1 bg-white border border-slate-300 hover:bg-orange-50 rounded-lg font-bold" title="Select this camera in the ROI studio">ROI</button>
+                    <button data-save class="px-2.5 py-1 bg-slate-900 hover:bg-blue-800 text-white rounded-lg font-bold">Save</button>
+                    <button data-edit-roi class="px-2.5 py-1 bg-white border border-slate-300 hover:bg-blue-50 rounded-lg font-bold" title="Select this camera in the ROI studio">ROI</button>
                 </td>
             </tr>`).join('');
 

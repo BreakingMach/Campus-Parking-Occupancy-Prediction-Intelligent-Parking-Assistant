@@ -25,7 +25,7 @@ const AUDIT_ACTIONS = ['login_success', 'login_failed', 'logout', 'password_chan
 // ─────────────────────────── Tabs & modals ───────────────────────────
 document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-slate-600');
-    btn.className = 'tab-btn px-3.5 py-1.5 rounded-lg bg-white text-orange-600 shadow-sm';
+    btn.className = 'tab-btn px-3.5 py-1.5 rounded-lg bg-white text-blue-900 shadow-sm';
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
     document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
     if (btn.dataset.tab === 'audit' && auditOffset === 0) loadAudit();
@@ -79,7 +79,7 @@ async function loadUsers() {
 
 function renderCounts(counts, total) {
     document.getElementById('roleCounts').innerHTML = ROLES.map(r => `
-        <button onclick="filterRole('${r.role}')" class="text-left bg-white p-3 rounded-xl border border-slate-200 shadow-sm hover:border-orange-300 transition-all">
+        <button onclick="filterRole('${r.role}')" class="text-left bg-white p-3 rounded-md border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">${esc(r.label)}</span>
             <div class="text-xl font-black text-slate-900">${counts[r.role] || 0}</div>
         </button>`).join('');
@@ -111,7 +111,7 @@ function renderUsers() {
         const self = u.id === ME.id;
         return `
         <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 font-mono font-bold text-slate-900">${esc(u.username)}${self ? ' <span class="text-[10px] text-orange-600 font-sans">(you)</span>' : ''}</td>
+            <td class="px-4 py-3 font-mono font-bold text-slate-900">${esc(u.username)}${self ? ' <span class="text-[10px] text-blue-900 font-sans">(you)</span>' : ''}</td>
             <td class="px-4 py-3">${esc(u.full_name) || '<span class="text-slate-400">—</span>'}${u.department ? `<div class="text-[11px] text-slate-400">${esc(u.department)}</div>` : ''}</td>
             <td class="px-4 py-3"><span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${ROLE_BADGE[u.role] || ''}">${esc(roleLabel(u.role))}</span></td>
             <td class="px-4 py-3">${u.home_block ? esc(blockName(u.home_block)) : '<span class="text-slate-400">—</span>'}</td>
@@ -287,12 +287,12 @@ async function runImport() {
                 <span class="px-3 py-1 rounded-full ${res.error_count ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-slate-100 text-slate-600 border-slate-200'} border font-bold">${res.error_count} skipped</span>
             </div>
             ${res.created_count ? `
-            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="bg-amber-50 border border-amber-200 rounded-md p-3 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center gap-2">
                 <span class="flex-1"><b>Download the one-time passwords now.</b> They are not stored anywhere and cannot be shown again. Hand them out, then delete the file.</span>
-                <button onclick="downloadImportCreds()" class="px-3 py-2 bg-slate-900 hover:bg-orange-600 text-white rounded-lg font-bold whitespace-nowrap"><i class="fa-solid fa-download"></i> Download passwords</button>
+                <button onclick="downloadImportCreds()" class="px-3 py-2 bg-slate-900 hover:bg-blue-800 text-white rounded-lg font-bold whitespace-nowrap"><i class="fa-solid fa-download"></i> Download passwords</button>
             </div>` : ''}
             ${res.error_count ? `
-            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <div class="overflow-x-auto border border-slate-200 rounded-md">
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider"><tr><th class="px-3 py-2">Line</th><th class="px-3 py-2">User ID</th><th class="px-3 py-2">Problem</th></tr></thead>
                     <tbody class="divide-y divide-slate-100">${res.errors.map(e => `<tr><td class="px-3 py-2 font-mono">${e.line}</td><td class="px-3 py-2 font-mono">${esc(e.username || '')}</td><td class="px-3 py-2 text-rose-700">${esc(e.error)}</td></tr>`).join('')}</tbody>

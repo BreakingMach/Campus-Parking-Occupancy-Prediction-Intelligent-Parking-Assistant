@@ -1,4 +1,4 @@
-import{j as m,r as y}from"./index-CKFFyZBH.js";const k=`<!DOCTYPE html>
+import{j as m,r as y}from"../scene.js";const k=`<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">

@@ -91,21 +91,11 @@ async def security_headers(request: Request, call_next):
 
 
 # Static files (CSS, JS, favicon, the ONNX YOLO models) live in public/static.
+# Locally FastAPI serves them. On Vercel the platform serves public/ from its CDN (a function response is
+# capped at ~4.5 MB, far below the 24 MB ONNX models), so the mount is skipped there.
 IS_VERCEL = bool(os.environ.get("VERCEL"))
 if not IS_VERCEL:
     app.mount("/static", StaticFiles(directory="public/static"), name="static")
-
-# Mount modern React SPA static assets (dist/assets) if built
-CLIENT_DIST = "client/dist"
-CLIENT_ASSETS = os.path.join(CLIENT_DIST, "assets")
-if os.path.isdir(CLIENT_ASSETS):
-    app.mount("/assets", StaticFiles(directory=CLIENT_ASSETS), name="client_assets")
-
-def _spa_or_none():
-    spa_index = os.path.join(CLIENT_DIST, "index.html")
-    if os.path.exists(spa_index):
-        return FileResponse(spa_index)
-    return None
 
 # Configure Templates (HTML)
 templates = Jinja2Templates(directory="frontend/templates")
@@ -138,9 +128,6 @@ def safe_next(path: str) -> str:
 
 
 def _render_page(request: Request, template: str, active_page: str, perm: str = None):
-    spa = _spa_or_none()
-    if spa is not None:
-        return spa
     user = auth.current_user(request)
     if user is None:
         nxt = request.url.path + (f"?{request.url.query}" if request.url.query else "")
@@ -149,26 +136,20 @@ def _render_page(request: Request, template: str, active_page: str, perm: str = 
         return RedirectResponse("/account?first=1", status_code=303)
     ctx = {"active_page": active_page, "user": user, "perms": set(user["permissions"])}
     if perm and not auth.has_permission(user, perm):
-        return templates.TemplateResponse("forbidden.html", {"request": request, **ctx, "active_page": ""}, status_code=403)
-    return templates.TemplateResponse(template, {"request": request, **ctx})
+        return templates.TemplateResponse(request=request, name="forbidden.html", status_code=403,
+                                          context={**ctx, "active_page": ""})
+    return templates.TemplateResponse(request=request, name=template, context=ctx)
 
 
 @app.get("/login", response_class=HTMLResponse)
 async def serve_login(request: Request, next: str = ""):
-    spa = _spa_or_none()
-    if spa is not None:
-        return spa
     user = auth.current_user(request)
     if user is not None:
         target = "/account?first=1" if user["must_change_password"] else (safe_next(next) or auth.landing_page(user["role"]))
         return RedirectResponse(target, status_code=303)
-    return templates.TemplateResponse("login.html", {
-        "request": request,
-        "active_page": "login",
-        "user": None,
-        "next": safe_next(next),
-        "demo_accounts": demo_logins.demo_accounts(request),
-    })
+    return templates.TemplateResponse(request=request, name="login.html",
+                                      context={"active_page": "login", "user": None, "next": safe_next(next),
+                                               "demo_accounts": demo_logins.demo_accounts(request)})
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -206,17 +187,6 @@ async def serve_model_view(request: Request):
 @app.get("/account", response_class=HTMLResponse)
 async def serve_account_view(request: Request):
     return _render_page(request, "account.html", "account")
-
-
-@app.get("/{full_path:path}", response_class=HTMLResponse)
-async def serve_spa_fallback(request: Request, full_path: str):
-    # Exclude API endpoints, static assets, and favicon from SPA fallback
-    if full_path.startswith("api/") or full_path.startswith("static/") or full_path.startswith("assets/"):
-        return Response(status_code=404)
-    spa = _spa_or_none()
-    if spa is not None:
-        return spa
-    return Response(status_code=404)
 
 
 if __name__ == "__main__":

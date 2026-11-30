@@ -9,55 +9,55 @@
 {% block content %}
 <section class="space-y-6">
     <!-- Header Summary -->
-    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 bg-white/95 backdrop-blur-md p-5 rounded-lg border border-slate-200 shadow-sm">
         <div>
             <h2 class="text-xl font-black text-slate-900 flex items-center space-x-2">
-                <i class="fa-solid fa-shield-halved text-orange-600"></i>
+                <i class="fa-solid fa-shield-halved text-blue-900"></i>
                 <span>Campus Estate Operations &amp; CCTV Telemetry</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">Live sensor aggregation, occupancy thresholds, and saturation risk indicators across 12 zones.</p>
         </div>
         <div class="flex items-center space-x-2 self-start sm:self-auto">
             <span id="snapshotTime" class="text-xs font-mono text-slate-400 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">Syncing…</span>
-            <button onclick="refreshSnapshot()" class="bg-orange-600 hover:bg-orange-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center space-x-1.5">
+            <button onclick="refreshSnapshot()" class="bg-blue-900 hover:bg-blue-800 text-white px-3.5 py-1.5 rounded-md text-xs font-bold transition-all shadow-sm flex items-center space-x-1.5">
                 <i class="fa-solid fa-rotate-right text-xs"></i><span>Refresh</span>
             </button>
         </div>
     </div>
 
-    <div id="dataModeBanner" class="hidden text-sm rounded-xl px-4 py-3 border flex items-start space-x-2.5" role="status">
+    <div id="dataModeBanner" class="hidden text-sm rounded-md px-4 py-3 border flex items-start space-x-2.5" role="status">
         <i class="fa-solid fa-circle-info mt-0.5"></i><p id="dataModeText"></p>
     </div>
 
     <!-- Campus KPI Ribbon -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/95 backdrop-blur-md p-4 rounded-md border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Monitored Capacity</span>
-            <div class="text-2xl font-black text-slate-900 mt-1" id="kpiTotalCap">— <span class="text-xs font-normal text-slate-400">Cars</span></div>
+            <div class="text-2xl font-black text-slate-900 tabular-nums mt-1" id="kpiTotalCap">— <span class="text-xs font-normal text-slate-400">Cars</span></div>
             <span class="text-xs text-emerald-600 font-medium">12 Grounds Calibrated</span>
         </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/95 backdrop-blur-md p-4 rounded-md border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Campus Occupancy Rate</span>
-            <div class="text-2xl font-black text-slate-900 mt-1" id="kpiOccRate">—%</div>
+            <div class="text-2xl font-black text-slate-900 tabular-nums mt-1" id="kpiOccRate">—%</div>
             <span class="text-xs font-medium" id="kpiPeakLabel">Checking peak hours…</span>
         </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/95 backdrop-blur-md p-4 rounded-md border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Currently Occupied</span>
-            <div class="text-2xl font-black text-amber-600 mt-1" id="kpiTotalOccupied">— <span class="text-xs font-normal text-slate-400">Cars</span></div>
+            <div class="text-2xl font-black text-slate-900 tabular-nums mt-1" id="kpiTotalOccupied">— <span class="text-xs font-normal text-slate-400">Cars</span></div>
             <span class="text-xs text-slate-500 font-medium" id="kpiAvailLabel">— Spaces Free</span>
         </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/95 backdrop-blur-md p-4 rounded-md border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">YOLO Perception Model</span>
-            <div class="text-2xl font-black text-slate-900 mt-1">91.6% <span class="text-xs font-normal text-slate-400">mAP50</span></div>
+            <div class="text-2xl font-black text-slate-900 tabular-nums mt-1">91.6% <span class="text-xs font-normal text-slate-400">mAP50</span></div>
             <span class="text-xs text-emerald-600 font-medium">best.pt · Custom Fine-Tuned</span>
         </div>
     </div>
 
     <!-- Operational Alerts -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+    <div class="bg-white/95 backdrop-blur-md p-5 rounded-lg border border-slate-200 shadow-sm space-y-3">
         <div class="flex justify-between items-center border-b border-slate-100 pb-3">
             <div>
-                <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-bell text-orange-600"></i><span>Operational Alerts</span></h4>
+                <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-bell text-blue-900"></i><span>Operational Alerts</span></h4>
                 <p class="text-xs text-slate-400">Zones forecast at or above 90%, high saturation risk, or with stale camera data</p>
             </div>
             <span id="alertCount" class="text-xs font-semibold px-2.5 py-1 bg-slate-100 rounded-full text-slate-600 border border-slate-200">0 active</span>
@@ -69,36 +69,36 @@
     <div class="grid grid-cols-1 {% if 'override_zone' in perms %}xl:grid-cols-2{% endif %} gap-6">
         {% if 'override_zone' in perms %}
         <!-- Zone overrides (warden / admin) -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="bg-white/95 backdrop-blur-md p-5 rounded-lg border border-slate-200 shadow-sm space-y-4">
             <div class="border-b border-slate-100 pb-3">
-                <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-road-barrier text-orange-600"></i><span>Ground Overrides</span></h4>
+                <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-road-barrier text-blue-900"></i><span>Ground Overrides</span></h4>
                 <p class="text-xs text-slate-400">Close a ground or mark it full. Drivers stop being sent there immediately.</p>
             </div>
             <form id="overrideForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3" novalidate>
-                <select id="ovZone" class="sm:col-span-2 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:outline-none" aria-label="Ground"></select>
-                <select id="ovStatus" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:outline-none" aria-label="Status">
+                <select id="ovZone" class="sm:col-span-2 bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-900 focus:outline-none" aria-label="Ground"></select>
+                <select id="ovStatus" class="bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-900 focus:outline-none" aria-label="Status">
                     <option value="FULL">Mark full</option>
                     <option value="CLOSED">Close ground</option>
                 </select>
-                <select id="ovMinutes" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:outline-none" aria-label="Duration">
+                <select id="ovMinutes" class="bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-900 focus:outline-none" aria-label="Duration">
                     <option value="30">For 30 minutes</option>
                     <option value="60" selected>For 1 hour</option>
                     <option value="120">For 2 hours</option>
                     <option value="240">For 4 hours</option>
                     <option value="">Until I clear it</option>
                 </select>
-                <input id="ovReason" maxlength="200" placeholder="Reason (shown to drivers), e.g. convocation setup" class="sm:col-span-2 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
-                <button type="submit" class="sm:col-span-2 bg-slate-900 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl text-sm transition-all">Apply override</button>
+                <input id="ovReason" maxlength="200" placeholder="Reason (shown to drivers), e.g. convocation setup" class="sm:col-span-2 bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-blue-900 focus:outline-none">
+                <button type="submit" class="sm:col-span-2 bg-slate-900 hover:bg-blue-800 text-white font-bold py-2.5 rounded-md text-sm transition-all">Apply override</button>
             </form>
             <ul id="overrideList" class="space-y-2 text-xs"></ul>
         </div>
         {% endif %}
 
         <!-- Violation reports (guard / warden / admin) -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="bg-white/95 backdrop-blur-md p-5 rounded-lg border border-slate-200 shadow-sm space-y-4">
             <div class="flex justify-between items-start border-b border-slate-100 pb-3 gap-2">
                 <div>
-                    <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-clipboard-list text-orange-600"></i><span>Violation Reports</span></h4>
+                    <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-clipboard-list text-blue-900"></i><span>Violation Reports</span></h4>
                     <p class="text-xs text-slate-400">Wrong parking, blocked lanes and unauthorised vehicles.</p>
                 </div>
                 <select id="reportFilter" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-medium focus:outline-none" aria-label="Filter reports">
@@ -109,11 +109,11 @@
             </div>
             {% if 'report_violation' in perms %}
             <form id="reportForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3" novalidate>
-                <select id="rpZone" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:outline-none" aria-label="Ground"></select>
-                <select id="rpCategory" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:outline-none" aria-label="Category"></select>
-                <input id="rpPlate" maxlength="20" placeholder="Vehicle number (optional)" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono uppercase focus:ring-2 focus:ring-orange-500 focus:outline-none">
-                <input id="rpDesc" maxlength="500" placeholder="What happened? (optional)" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
-                <button type="submit" class="sm:col-span-2 bg-slate-900 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl text-sm transition-all">File report</button>
+                <select id="rpZone" class="bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-900 focus:outline-none" aria-label="Ground"></select>
+                <select id="rpCategory" class="bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-900 focus:outline-none" aria-label="Category"></select>
+                <input id="rpPlate" maxlength="20" placeholder="Vehicle number (optional)" class="bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-sm font-mono uppercase focus:ring-2 focus:ring-blue-900 focus:outline-none">
+                <input id="rpDesc" maxlength="500" placeholder="What happened? (optional)" class="bg-slate-50 border border-slate-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-blue-900 focus:outline-none">
+                <button type="submit" class="sm:col-span-2 bg-slate-900 hover:bg-blue-800 text-white font-bold py-2.5 rounded-md text-sm transition-all">File report</button>
             </form>
             {% endif %}
             <ul id="reportList" class="space-y-2 text-xs max-h-96 overflow-y-auto"></ul>
@@ -122,7 +122,7 @@
     {% endif %}
 
     <!-- Live Zone Occupancy Chart -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+    <div class="bg-white/95 backdrop-blur-md p-5 rounded-lg border border-slate-200 shadow-sm space-y-3">
         <div class="flex justify-between items-center border-b border-slate-100 pb-3">
             <div>
                 <h4 class="font-bold text-slate-900 text-sm">Zone Occupancy vs. Operational Capacity</h4>
@@ -137,7 +137,7 @@
     </div>
 
     <!-- CCTV Camera & Sensor Telemetry Table -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white/95 backdrop-blur-md rounded-lg border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
             <div>
                 <h4 class="font-bold text-slate-900 text-sm">CCTV Camera Feeds &amp; Ground Telemetry Status</h4>

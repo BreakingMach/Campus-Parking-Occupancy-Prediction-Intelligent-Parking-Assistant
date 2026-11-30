@@ -10,7 +10,7 @@ const CONF = { high: 'text-emerald-600', medium: 'text-amber-600', low: 'text-ro
 const REGIME = { 'normal weekday': 'Normal weekday', weekend: 'Weekend', holiday: 'Holiday', 'exam day': 'Exam day', event: 'Event' };
 
 function card(label, value, sub) {
-    return `<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+    return `<div class="bg-white/95 backdrop-blur-md p-4 rounded-md border border-slate-200 shadow-sm">
         <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">${esc(label)}</span>
         <div class="text-lg font-black text-slate-900 mt-1 break-words">${value}</div>
         <span class="text-xs text-slate-500">${sub}</span></div>`;
@@ -68,7 +68,7 @@ async function loadModel() {
     // holdout
     const bt = Object.entries(d.backtest || {}).filter(([k, v]) => k.startsWith('H') && v && v.MAE != null);
     document.getElementById('holdoutBody').innerHTML = bt.length ? bt.map(([k, r]) => `<tr>
-        <td class="px-4 py-2.5 font-mono font-bold">+${k.slice(1)} min</td><td class="px-4 py-2.5 font-mono font-bold text-orange-700">${fmt(r.MAE)}</td>
+        <td class="px-4 py-2.5 font-mono font-bold">+${k.slice(1)} min</td><td class="px-4 py-2.5 font-mono font-bold text-blue-900">${fmt(r.MAE)}</td>
         <td class="px-4 py-2.5 font-mono text-slate-500">${fmt(r.persistence_MAE)}</td>
         <td class="px-4 py-2.5 font-mono font-bold text-emerald-600">${r.skill_vs_persistence_pct}%</td>
         <td class="px-4 py-2.5 font-mono">${pct(r.interval_coverage)}</td>
@@ -77,7 +77,7 @@ async function loadModel() {
     const reg = (d.regime_metrics || []).filter(r => r.horizon === 'H60');
     document.getElementById('regimeBody').innerHTML = reg.length ? reg.map(r => `<tr>
         <td class="px-4 py-2.5 font-medium">${esc(REGIME[r.regime] || r.regime)}</td><td class="px-4 py-2.5 font-mono">${(r.rows || 0).toLocaleString()}</td>
-        <td class="px-4 py-2.5 font-mono font-bold text-orange-700">${fmt(r.MAE)}</td><td class="px-4 py-2.5 font-mono text-slate-500">${fmt(r.persistence_MAE)}</td>
+        <td class="px-4 py-2.5 font-mono font-bold text-blue-900">${fmt(r.MAE)}</td><td class="px-4 py-2.5 font-mono text-slate-500">${fmt(r.persistence_MAE)}</td>
         <td class="px-4 py-2.5 font-mono font-bold text-emerald-600">${r.skill_vs_persistence_pct}%</td></tr>`).join('')
         : '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">No breakdown available.</td></tr>';
 }

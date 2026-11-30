@@ -98,7 +98,7 @@
             warning: 'bg-amber-500 text-slate-900',
         };
         const el = document.createElement('div');
-        el.className = `px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${colors[kind] || colors.info}`;
+        el.className = `px-4 py-3 rounded-md shadow-lg text-sm font-medium ${colors[kind] || colors.info}`;
         el.setAttribute('role', 'status');
         el.textContent = message;
         wrap.appendChild(el);

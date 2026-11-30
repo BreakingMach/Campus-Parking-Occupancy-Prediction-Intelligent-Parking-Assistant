@@ -59,10 +59,10 @@
 
         const modalHtml = `
         <div id="apiConfigModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+            <div class="bg-white rounded-lg max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
                 <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
                     <div class="flex items-center space-x-2">
-                        <i class="fa-solid fa-server text-orange-400"></i>
+                        <i class="fa-solid fa-server text-blue-500"></i>
                         <h3 class="font-bold text-sm">Backend API Endpoint</h3>
                     </div>
                     <button onclick="closeApiConfigModal()" class="text-slate-400 hover:text-white transition-colors">
@@ -76,15 +76,15 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Backend Web Service URL</label>
                         <input id="apiBaseInput" type="text" placeholder="https://your-backend.onrender.com" 
-                            class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                            class="w-full bg-slate-50 border border-slate-300 rounded-md px-3.5 py-2 text-xs font-mono focus:ring-2 focus:ring-blue-900 focus:outline-none">
                         <p class="text-[11px] text-slate-400 mt-1">Leave empty to use relative origin (same domain / localhost:8000).</p>
                     </div>
-                    <div id="apiTestStatus" class="hidden text-xs p-2.5 rounded-xl border"></div>
+                    <div id="apiTestStatus" class="hidden text-xs p-2.5 rounded-md border"></div>
                     <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
-                        <button onclick="testApiEndpoint()" id="btnTestApi" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all">
+                        <button onclick="testApiEndpoint()" id="btnTestApi" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-md transition-all">
                             Test Connection
                         </button>
-                        <button onclick="saveApiConfig()" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl transition-all shadow-xs">
+                        <button onclick="saveApiConfig()" class="px-4 py-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs rounded-md transition-all shadow-xs">
                             Save & Reload
                         </button>
                     </div>
@@ -119,7 +119,7 @@
 
         if (btn) btn.disabled = true;
         if (statusBox) {
-            statusBox.className = 'text-xs p-2.5 rounded-xl border bg-slate-50 border-slate-200 text-slate-600';
+            statusBox.className = 'text-xs p-2.5 rounded-md border bg-slate-50 border-slate-200 text-slate-600';
             statusBox.textContent = `Connecting to ${target}...`;
             statusBox.classList.remove('hidden');
         }
@@ -130,12 +130,12 @@
             const lat = Math.round(performance.now() - t0);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
-            const mlOk = data.ml_model?.xgboost_loaded ? '✓ XGBoost' : '⚠ Heuristic';
-            const cvOk = data.yolo_model?.loaded ? '✓ YOLO' : '⚠ Vision offline';
-            statusBox.className = 'text-xs p-2.5 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-800';
+            const mlOk = data.ml_model?.xgboost_loaded ? 'XGBoost Online' : 'Heuristic Mode';
+            const cvOk = data.yolo_model?.loaded ? 'YOLO Online' : 'Vision Offline';
+            statusBox.className = 'text-xs p-2.5 rounded-md border bg-emerald-50 border-emerald-300 text-emerald-800';
             statusBox.innerHTML = `<strong>Online (${lat}ms):</strong> ${mlOk} · ${cvOk} (12 zones active)`;
         } catch (err) {
-            statusBox.className = 'text-xs p-2.5 rounded-xl border bg-rose-50 border-rose-300 text-rose-800';
+            statusBox.className = 'text-xs p-2.5 rounded-md border bg-rose-50 border-rose-300 text-rose-800';
             statusBox.innerHTML = `<strong>Connection Failed:</strong> ${err.message}<br><span class="text-[10px]">Note: Render Free Tier services take ~50s to wake up on first request.</span>`;
         } finally {
             if (btn) btn.disabled = false;

@@ -9,32 +9,32 @@
 {% block content %}
 <section class="space-y-6">
     <!-- Header -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+    <div class="bg-white/95 backdrop-blur-md p-5 rounded-lg border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-3">
         <div>
             <h2 class="text-xl font-black text-slate-900 flex items-center space-x-2">
-                <i class="fa-solid fa-chart-line text-orange-600"></i>
+                <i class="fa-solid fa-chart-line text-blue-900"></i>
                 <span>Supervised ML Benchmarks &amp; Inflection-Hour Analysis</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">Empirical evaluation comparing Tuned XGBoost against Persistence and Seasonal Mean lower-bound baselines.</p>
         </div>
-        <span class="text-xs font-mono text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+        <span class="text-xs font-mono text-slate-500 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-200">
             Holdout Test Split (15% Chronological)
         </span>
     </div>
 
     <!-- Benchmark Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/95 backdrop-blur-md p-4 rounded-md border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">XGBoost H15 Overall MAE</span>
             <div class="text-2xl font-black text-emerald-600 mt-1" id="kpiMae">— <span class="text-xs font-normal text-slate-400">Cars</span></div>
             <span class="text-xs text-slate-500 font-medium" id="kpiR2Label">Loading test split metrics…</span>
         </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/95 backdrop-blur-md p-4 rounded-md border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Class Transition Inflection MAE</span>
-            <div class="text-2xl font-black text-orange-600 mt-1" id="kpiInflectionMae">— <span class="text-xs font-normal text-slate-400">Cars</span></div>
+            <div class="text-2xl font-black text-blue-900 mt-1" id="kpiInflectionMae">— <span class="text-xs font-normal text-slate-400">Cars</span></div>
             <span class="text-xs text-emerald-600 font-medium" id="kpiInflectionSub">Evaluating transition window…</span>
         </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/95 backdrop-blur-md p-4 rounded-md border border-slate-200 shadow-sm">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Saturation Classifier PR-AUC</span>
             <div class="text-2xl font-black text-slate-900 mt-1" id="kpiPrAuc">— <span class="text-xs font-normal text-slate-400">PR-AUC</span></div>
             <span class="text-xs text-emerald-600 font-medium" id="kpiPrAucSub">P(Occ ≥ 90%) Balanced Recall</span>
@@ -42,7 +42,7 @@
     </div>
 
     <!-- Benchmark Comparison Chart -->
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+    <div class="bg-white/95 backdrop-blur-md p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
         <div class="flex justify-between items-center border-b border-slate-100 pb-3">
             <div>
                 <h4 class="font-bold text-slate-900 text-sm">Model Comparison: Overall MAE vs. Rush-Hour Inflection Error</h4>
@@ -59,10 +59,10 @@
 
 
     <!-- Demand Heatmap -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+    <div class="bg-white/95 backdrop-blur-md p-5 rounded-lg border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-100 pb-3">
             <div>
-                <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-table-cells text-orange-600"></i><span>Parking Demand Heatmap</span></h4>
+                <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-table-cells text-blue-900"></i><span>Parking Demand Heatmap</span></h4>
                 <p class="text-xs text-slate-400" id="heatmapCaption">Mean occupancy by zone and hour of day</p>
             </div>
             <div class="flex flex-wrap gap-1.5" id="heatmapTabs">
@@ -72,14 +72,14 @@
             </div>
         </div>
         <div class="overflow-x-auto"><table id="heatmapTable" class="text-[10px] border-separate border-spacing-0.5"></table></div>
-        <div class="flex items-center space-x-2 text-[10px] text-slate-500"><span>0%</span><span class="inline-block h-2.5 w-40 rounded" style="background:linear-gradient(90deg,#f8fafc,#fdba74,#ea580c,#b91c1c)"></span><span>100%+ of capacity</span></div>
+        <div class="flex items-center space-x-2 text-[10px] text-slate-500"><span>0%</span><span class="inline-block h-2.5 w-40 rounded" style="background:linear-gradient(90deg,#f8fafc,#93c5fd,#1e3a8a,#b91c1c)"></span><span>100%+ of capacity</span></div>
     </div>
 
     <!-- 7-day demand outlook -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+    <div class="bg-white/95 backdrop-blur-md p-5 rounded-lg border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-3 border-b border-slate-100 pb-3">
             <div>
-                <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-calendar-week text-orange-600"></i><span>7-Day Demand Outlook</span></h4>
+                <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2"><i class="fa-solid fa-calendar-week text-blue-900"></i><span>7-Day Demand Outlook</span></h4>
                 <p class="text-xs text-slate-400">Calendar-based forecast of peak time and level. Use the scenarios to plan for exam weeks and events.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3 text-xs">
@@ -100,7 +100,7 @@
     </div>
 
     <!-- Model Comparison Data Table -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white/95 backdrop-blur-md rounded-lg border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100">
             <h4 class="font-bold text-slate-900 text-sm">Comprehensive Model Evaluation Matrix</h4>
             <p class="text-xs text-slate-500">Holdout validation metrics across forecast horizons (+15, +30, +60 minutes)</p>
@@ -125,15 +125,15 @@
         </div>
     </div>
 
-    <!-- Explainable AI (XAI) Section -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <!-- Model Feature Attribution (TreeSHAP) Section -->
+    <div class="bg-white/95 backdrop-blur-md rounded-lg border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-                <h4 class="font-bold text-slate-900 text-sm">Explainable AI — SHAP Feature Attribution</h4>
+                <h4 class="font-bold text-slate-900 text-sm">Model Feature Attribution (TreeSHAP)</h4>
                 <p class="text-xs text-slate-500">TreeSHAP global importance and local prediction explanations (XGBoost H15 on 15% holdout test set)</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button onclick="showShapTab('beeswarm')" id="tabBeeswarm" class="shap-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white transition-colors">Global Beeswarm</button>
+                <button onclick="showShapTab('beeswarm')" id="tabBeeswarm" class="shap-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-900 text-white transition-colors">Global Beeswarm</button>
                 <button onclick="showShapTab('importance')" id="tabImportance" class="shap-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Feature Importance</button>
                 <button onclick="showShapTab('rush')" id="tabRush" class="shap-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Rush Hour Waterfall</button>
                 <button onclick="showShapTab('steady')" id="tabSteady" class="shap-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Steady State Waterfall</button>
@@ -141,26 +141,26 @@
         </div>
         <div class="p-6">
             <div id="shapViewBeeswarm" class="shap-view text-center">
-                <img src="/api/shap-figure/shap_summary_beeswarm.png" alt="SHAP Beeswarm Summary Plot" class="mx-auto rounded-xl border border-slate-200 shadow-sm max-h-[500px] object-contain">
+                <img src="/api/shap-figure/shap_summary_beeswarm.png" alt="SHAP Beeswarm Summary Plot" class="mx-auto rounded-md border border-slate-200 shadow-sm max-h-[500px] object-contain">
                 <p class="text-xs text-slate-500 mt-2">Distribution of SHAP values illustrating how positive/negative feature values push predictions higher or lower.</p>
             </div>
             <div id="shapViewImportance" class="shap-view text-center hidden">
-                <img src="/api/shap-figure/shap_feature_importance_bar.png" alt="SHAP Feature Importance" class="mx-auto rounded-xl border border-slate-200 shadow-sm max-h-[500px] object-contain">
+                <img src="/api/shap-figure/shap_feature_importance_bar.png" alt="SHAP Feature Importance" class="mx-auto rounded-md border border-slate-200 shadow-sm max-h-[500px] object-contain">
                 <p class="text-xs text-slate-500 mt-2">Ranking of top driving features based on mean absolute SHAP attribution values.</p>
             </div>
             <div id="shapViewRush" class="shap-view text-center hidden">
-                <img src="/api/shap-figure/shap_waterfall_rush_hour.png" alt="SHAP Rush Hour Local Explanation" class="mx-auto rounded-xl border border-slate-200 shadow-sm max-h-[500px] object-contain">
+                <img src="/api/shap-figure/shap_waterfall_rush_hour.png" alt="SHAP Rush Hour Local Explanation" class="mx-auto rounded-md border border-slate-200 shadow-sm max-h-[500px] object-contain">
                 <p class="text-xs text-slate-500 mt-2">Local decision attribution for a lecture bell transition surge scenario.</p>
             </div>
             <div id="shapViewSteady" class="shap-view text-center hidden">
-                <img src="/api/shap-figure/shap_waterfall_steady_state.png" alt="SHAP Steady State Local Explanation" class="mx-auto rounded-xl border border-slate-200 shadow-sm max-h-[500px] object-contain">
+                <img src="/api/shap-figure/shap_waterfall_steady_state.png" alt="SHAP Steady State Local Explanation" class="mx-auto rounded-md border border-slate-200 shadow-sm max-h-[500px] object-contain">
                 <p class="text-xs text-slate-500 mt-2">Local decision attribution for a low-activity steady state scenario.</p>
             </div>
         </div>
     </div>
 
     <!-- Error Analysis & Model Diagnostics -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white/95 backdrop-blur-md rounded-lg border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100">
             <h4 class="font-bold text-slate-900 text-sm">Model Diagnostics & Residual Error Analysis</h4>
             <p class="text-xs text-slate-500">Heteroscedasticity, normality check (Q-Q plot), and spatial performance by campus zone</p>
@@ -168,15 +168,15 @@
         <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="space-y-2">
                 <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Residuals vs. Fitted Values</h5>
-                <img src="/api/shap-figure/residuals_vs_fitted.png" alt="Residuals vs Fitted" class="w-full rounded-xl border border-slate-200 shadow-sm object-contain">
+                <img src="/api/shap-figure/residuals_vs_fitted.png" alt="Residuals vs Fitted" class="w-full rounded-md border border-slate-200 shadow-sm object-contain">
             </div>
             <div class="space-y-2">
                 <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Residual Distribution & Q-Q Plot</h5>
-                <img src="/api/shap-figure/error_distribution_qq.png" alt="Error Distribution and Q-Q Plot" class="w-full rounded-xl border border-slate-200 shadow-sm object-contain">
+                <img src="/api/shap-figure/error_distribution_qq.png" alt="Error Distribution and Q-Q Plot" class="w-full rounded-md border border-slate-200 shadow-sm object-contain">
             </div>
             <div class="space-y-2 md:col-span-2">
                 <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Spatial Error Breakdown Across All 12 Zones</h5>
-                <img src="/api/shap-figure/error_by_zone_boxplot.png" alt="Error by Zone Boxplot" class="w-full rounded-xl border border-slate-200 shadow-sm object-contain">
+                <img src="/api/shap-figure/error_by_zone_boxplot.png" alt="Error by Zone Boxplot" class="w-full rounded-md border border-slate-200 shadow-sm object-contain">
             </div>
         </div>
     </div>

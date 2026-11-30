@@ -1,194 +1,273 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { PredictiveArcCanvas } from "@designcodeio/threeui";
-import "@designcodeio/threeui/style.css";
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ShieldCheck, Lock, User as UserIcon, ArrowRight, Building2, KeyRound, AlertCircle } from 'lucide-react';
-import { DEMO_ACCOUNTS } from '../api/mockData';
+import { apiUrl } from '../api/client';
+import {
+  ShieldCheck,
+  Lock,
+  User as UserIcon,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  AlertCircle,
+  KeyRound,
+} from 'lucide-react';
 
-export function Scene() {
-  return (
-    <div className="shader-frame">
-      <PredictiveArcCanvas
-        variant="ribbon-field"
-        speed={1.00}
-        pointerAmount={1.00}
-        smoothing={0.035}
-        hue={0}
-        saturation={1.00}
-        brightness={1.00}
-        opacity={1.00}
-      />
-    </div>
-  );
+interface PersonaOption {
+  username: string;
+  password: string;
+  role: string;
+  role_label: string;
+  name: string;
+  subtitle: string;
 }
+
+const DEMO_PERSONAS: PersonaOption[] = [
+  {
+    username: '12301234',
+    password: 'CampusPass@2026',
+    role: 'student',
+    role_label: 'Student',
+    name: 'Aarav Sharma',
+    subtitle: 'Block 26 (School of CSE)',
+  },
+  {
+    username: '26541',
+    password: 'CampusPass@2026',
+    role: 'faculty',
+    role_label: 'Faculty',
+    name: 'Dr. Meera Kapoor',
+    subtitle: 'Block 1 (Administration)',
+  },
+  {
+    username: 'W-BH2-01',
+    password: 'CampusPass@2026',
+    role: 'warden',
+    role_label: 'Hostel Warden',
+    name: 'Rajinder Singh',
+    subtitle: 'BH2 Hostel Grounds',
+  },
+  {
+    username: 'G-GATE-03',
+    password: 'CampusPass@2026',
+    role: 'guard',
+    role_label: 'Security Guard',
+    name: 'Harpreet Kaur',
+    subtitle: 'Main Gate Operations',
+  },
+  {
+    username: 'admin',
+    password: 'CampusPass@2026',
+    role: 'admin',
+    role_label: 'Administrator',
+    name: 'Chief Parking Admin',
+    subtitle: 'Campus Directorate',
+  },
+  {
+    username: 'V-CANTEEN-07',
+    password: 'CampusPass@2026',
+    role: 'vendor',
+    role_label: 'Vendor',
+    name: 'Punjab Caterers',
+    subtitle: 'MB Food Square',
+  },
+];
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('DemoPassword123!');
+  const location = useLocation();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const performLogin = async (u: string, p: string) => {
     setError(null);
     setIsSubmitting(true);
-
     try {
-      const ok = await login(username, password);
-      if (ok) {
-        if (username.startsWith('admin') || username.startsWith('warden')) {
-          navigate('/admin');
-        } else {
-          navigate('/');
-        }
-      } else {
-        setError('Invalid university credentials. Please check your username or select a demo account.');
-      }
-    } catch (err: any) {
-      setError(err?.message || 'Authentication error. Please retry.');
+      const res = await login(u.trim(), p);
+      const from = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname;
+      const target =
+        res.redirect && res.redirect.startsWith('/account')
+          ? res.redirect
+          : from && from !== '/login'
+          ? from
+          : res.redirect || '/';
+      navigate(target, { replace: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign-in failed. Check your User ID and password.');
+      setPassword('');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleSelectDemo = (demo: typeof DEMO_ACCOUNTS[0]) => {
-    setUsername(demo.username);
-    setPassword(demo.password || 'DemoPassword123!');
-    setError(null);
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!username.trim() || !password) {
+      setError('Enter your user ID and password.');
+      return;
+    }
+    performLogin(username, password);
+  };
+
+  const handleOneClickPersona = (p: PersonaOption) => {
+    setUsername(p.username);
+    setPassword(p.password);
+    performLogin(p.username, p.password);
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center p-4 bg-slate-950 overflow-hidden">
-      {/* 3D Shader Background */}
-      <Scene />
-
-      {/* Subtle overlay gradient to ensure high readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-900/60 to-slate-950/80 pointer-events-none z-[1]" />
-
-      {/* Floating Institutional Auth Card */}
-      <div className="relative z-10 w-full max-w-lg bg-surface/95 backdrop-blur-md rounded-lg border border-surface-border shadow-2xl overflow-hidden">
-        {/* Header Ribbon */}
-        <div className="border-b border-surface-border bg-surface-subtle px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-md bg-institutional-900 flex items-center justify-center text-white font-bold tracking-tight">
-                <Building2 className="h-5 w-5 stroke-[1.5]" />
-              </div>
-              <div>
-                <h1 className="text-base font-semibold tracking-tight text-slateText-primary leading-tight">
-                  Lovely Professional University
-                </h1>
-                <p className="text-xs font-mono text-slateText-secondary tracking-wide uppercase">
-                  Campus Parking Intelligence & Prediction System
-                </p>
-              </div>
+    <div className="relative z-10 min-h-screen w-full flex items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none">
+      <div className="w-full max-w-xl bg-white/95 backdrop-blur-md rounded-lg border border-surface-border shadow-2xl overflow-hidden pointer-events-auto my-auto">
+        {/* Institutional Header */}
+        <div className="border-b border-surface-border bg-surface-subtle px-6 py-5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img
+              src={apiUrl('/static/lpu_logo.png')}
+              alt="LPU"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).style.display = 'none';
+              }}
+              className="h-10 w-10 rounded-md border border-surface-border bg-white object-contain p-1"
+            />
+            <div>
+              <h1 className="text-base font-semibold tracking-tight text-slateText-primary leading-tight">
+                Lovely Professional University
+              </h1>
+              <p className="text-[11px] font-mono text-slateText-secondary uppercase tracking-wider">
+                Campus Parking Occupancy & Dispatch Console
+              </p>
             </div>
-            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-institutional-50 text-institutional-800 text-xs font-mono font-medium rounded border border-institutional-200">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>TLS 1.3 SECURE</span>
-            </div>
+          </div>
+
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-institutional-50 text-institutional-900 text-[11px] font-mono font-medium rounded border border-institutional-200">
+            <ShieldCheck className="h-3.5 w-3.5 text-institutional-800" />
+            <span>AUTHORIZED PORTAL</span>
           </div>
         </div>
 
-        {/* Card Body */}
-        <div className="p-8">
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold text-slateText-primary tracking-tight">
-              Institutional Single Sign-On
-            </h2>
+        {/* Form Body */}
+        <div className="p-6 sm:p-8 space-y-6">
+          <div>
+            <h2 className="text-lg font-semibold text-slateText-primary tracking-tight">Sign In</h2>
             <p className="text-xs text-slateText-secondary mt-1">
-              Authenticate using your university portal credentials or select an operational demo role below.
+              Use your university registration number, employee ID, or vendor ID.
             </p>
           </div>
 
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 p-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-xs">
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
-              <div>{error}</div>
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 p-3 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-xs"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-600" />
+              <span>{error}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-medium uppercase tracking-wider text-slateText-secondary mb-1.5">
-                University ID / Username
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slateText-muted">
-                  <UserIcon className="h-4 w-4 stroke-[1.5]" />
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="login-username"
+                  className="block text-[11px] font-semibold uppercase tracking-wider text-slateText-secondary mb-1.5"
+                >
+                  User ID
+                </label>
+                <div className="relative">
+                  <UserIcon className="h-4 w-4 stroke-[1.5] text-slateText-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    id="login-username"
+                    type="text"
+                    autoComplete="username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="e.g. 12301234 or admin"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-white rounded-md border border-surface-border text-slateText-primary placeholder-slateText-muted focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 font-mono"
+                  />
                 </div>
-                <input
-                  type="text"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="e.g. admin or 12104592"
-                  className="w-full pl-9 pr-3 py-2 text-sm bg-surface rounded-md border border-surface-border text-slateText-primary placeholder-slateText-muted focus:outline-none focus:ring-2 focus:ring-institutional-600 focus:border-institutional-600 font-mono"
-                />
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs font-medium uppercase tracking-wider text-slateText-secondary mb-1.5">
-                Password
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slateText-muted">
-                  <Lock className="h-4 w-4 stroke-[1.5]" />
+              <div>
+                <label
+                  htmlFor="login-password"
+                  className="block text-[11px] font-semibold uppercase tracking-wider text-slateText-secondary mb-1.5"
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock className="h-4 w-4 stroke-[1.5] text-slateText-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    id="login-password"
+                    type={showPw ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter password"
+                    className="w-full pl-9 pr-9 py-2 text-xs bg-white rounded-md border border-surface-border text-slateText-primary placeholder-slateText-muted focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 font-mono"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPw(!showPw)}
+                    aria-label={showPw ? 'Hide password' : 'Show password'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slateText-muted hover:text-slateText-primary"
+                  >
+                    {showPw ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                  </button>
                 </div>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter security password"
-                  className="w-full pl-9 pr-3 py-2 text-sm bg-surface rounded-md border border-surface-border text-slateText-primary placeholder-slateText-muted focus:outline-none focus:ring-2 focus:ring-institutional-600 focus:border-institutional-600 font-mono"
-                />
               </div>
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 bg-institutional-900 hover:bg-institutional-800 text-white font-medium text-sm rounded-md transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-institutional-600 focus:ring-offset-2 disabled:opacity-75"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-institutional-900 hover:bg-institutional-800 text-white font-medium text-xs rounded-md transition-colors shadow-xs disabled:opacity-60"
             >
-              <span>{isSubmitting ? 'Authenticating...' : 'Sign In to Campus Console'}</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>{isSubmitting ? 'Signing in...' : 'Sign In to Campus System'}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </form>
 
-          {/* Quick Demo Access Switcher */}
-          <div className="mt-8 pt-6 border-t border-surface-border">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slateText-secondary flex items-center gap-1.5">
-                <KeyRound className="h-3.5 w-3.5 text-institutional-700" />
-                Quick Demo Role Switcher
+          {/* 1-Click Presentation Personas */}
+          <div className="pt-5 border-t border-surface-border space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slateText-secondary flex items-center gap-1.5">
+                <KeyRound className="h-3.5 w-3.5 text-institutional-800" />
+                One-Click Role Access
               </span>
-              <span className="text-[11px] font-mono text-slateText-muted">Instant Pre-fill</span>
+              <span className="text-[11px] font-mono text-slateText-muted">
+                Default: CampusPass@2026
+              </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              {DEMO_ACCOUNTS.map((demo) => {
-                const isSelected = username === demo.username;
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {DEMO_PERSONAS.map((p) => {
+                const selected = username === p.username;
                 return (
                   <button
-                    key={demo.username}
+                    key={p.username}
                     type="button"
-                    onClick={() => handleSelectDemo(demo)}
-                    className={`flex flex-col text-left p-2.5 rounded-md border text-xs transition-all ${
-                      isSelected
-                        ? 'border-institutional-600 bg-institutional-50/70 text-institutional-950 font-medium'
-                        : 'border-surface-border bg-surface-subtle/80 hover:bg-surface text-slateText-secondary'
+                    disabled={isSubmitting}
+                    onClick={() => handleOneClickPersona(p)}
+                    className={`text-left p-2.5 rounded-md border text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-institutional-700 ${
+                      selected
+                        ? 'border-institutional-800 bg-institutional-50'
+                        : 'border-surface-border bg-surface-subtle hover:bg-white hover:border-institutional-400'
                     }`}
                   >
-                    <div className="flex items-center justify-between w-full">
-                      <span className="font-semibold text-slateText-primary">{demo.role_label}</span>
-                      <span className="font-mono text-[10px] uppercase text-slateText-muted">{demo.role}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slateText-primary truncate">{p.name}</span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white border border-surface-border text-institutional-900 shrink-0">
+                        {p.role_label}
+                      </span>
                     </div>
-                    <span className="text-[11px] text-slateText-muted truncate mt-0.5">{demo.name}</span>
+                    <div className="flex items-center justify-between text-[11px] text-slateText-muted mt-1 font-mono">
+                      <span className="truncate font-sans">{p.subtitle}</span>
+                      <span>{p.username}</span>
+                    </div>
                   </button>
                 );
               })}
@@ -196,10 +275,10 @@ export const LoginPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Card Footer */}
-        <div className="bg-surface-subtle px-8 py-3.5 border-t border-surface-border flex items-center justify-between text-[11px] text-slateText-muted">
-          <span>Campus Estate & Facility Division</span>
-          <span className="font-mono">Release 2.4.1 (IST)</span>
+        {/* Footer */}
+        <div className="bg-surface-subtle px-6 py-3 border-t border-surface-border flex items-center justify-between text-[11px] font-mono text-slateText-muted">
+          <span>Division of Transportation & Estate Operations</span>
+          <span>12 Monitored Grounds</span>
         </div>
       </div>
     </div>

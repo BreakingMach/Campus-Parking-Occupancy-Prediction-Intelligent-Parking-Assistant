@@ -75,7 +75,7 @@ function renderDataMode(mode) {
         estimated: ['bg-rose-50 border-rose-200 text-rose-800', 'No camera has reported recently. Grounds without a fresh count show the normal-day estimate. Check the camera feeds.'],
     }[mode];
     if (!m) { banner.classList.add('hidden'); return; }
-    banner.className = `text-sm rounded-xl px-4 py-3 border flex items-start space-x-2.5 ${m[0]}`;
+    banner.className = `text-sm rounded-md px-4 py-3 border flex items-start space-x-2.5 ${m[0]}`;
     document.getElementById('dataModeText').textContent = m[1];
 }
 
@@ -157,7 +157,7 @@ function renderAlerts(alerts) {
     list.replaceChildren(...alerts.map(a => {
         const li = document.createElement('li');
         const crit = a.severity === 'critical';
-        li.className = 'flex items-start space-x-2 p-2.5 rounded-xl border ' +
+        li.className = 'flex items-start space-x-2 p-2.5 rounded-md border ' +
             (crit ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-amber-800');
         const tag = document.createElement('span');
         tag.className = 'font-bold uppercase text-[10px] tracking-wider shrink-0 mt-0.5';
@@ -207,7 +207,7 @@ function renderTelemetryTable(zones) {
                     <span class="w-1.5 h-1.5 rounded-full ${sc.dot} mr-1"></span>
                     ${statusLabel(z.status)}
                 </span>
-                ${z.stream_frozen ? '<span class="inline-flex items-center text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold ml-1 border border-amber-300" title="Invariant sensor stream detected">⚠ Invariant</span>' : ''}
+                ${z.stream_frozen ? '<span class="inline-flex items-center text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold ml-1 border border-amber-300" title="Invariant sensor stream detected">Frozen Feed</span>' : ''}
             </td>
         </tr>`;
     }).join('');

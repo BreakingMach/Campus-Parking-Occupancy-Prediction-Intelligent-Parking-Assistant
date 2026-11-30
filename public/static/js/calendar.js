@@ -5,9 +5,9 @@
     const form = document.getElementById('calForm');
     const err = document.getElementById('calError');
     const KIND_STYLE = {
-        event:   ['bg-sky-50 text-sky-700 border-sky-200', 'fa-champagne-glasses', 'Event'],
+        event:   ['bg-sky-50 text-sky-700 border-sky-200', 'fa-calendar-check', 'Event'],
         exam:    ['bg-amber-50 text-amber-800 border-amber-200', 'fa-pen-to-square', 'Exams'],
-        holiday: ['bg-violet-50 text-violet-700 border-violet-200', 'fa-umbrella-beach', 'Holiday'],
+        holiday: ['bg-violet-50 text-violet-700 border-violet-200', 'fa-calendar-minus', 'Holiday'],
     };
     const HELP = {
         event: 'A one-off event at a block. Add the extra vehicles you expect; nearby grounds are loaded more than distant ones.',

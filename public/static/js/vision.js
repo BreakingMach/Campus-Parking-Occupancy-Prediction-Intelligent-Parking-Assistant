@@ -85,7 +85,7 @@ async function toggleWebcamDetection() {
         isDetecting = true;
         lbl.textContent   = 'Stop Inference';
         badge.textContent = 'Inferring…';
-        badge.className   = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-orange-100 text-orange-700 animate-pulse border border-orange-200';
+        badge.className   = 'text-xs px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-900 animate-pulse border border-blue-200';
         stats.classList.remove('hidden');
         await captureAndDetect();
         const mode = document.getElementById('executionModeSelect')?.value || 'client';
@@ -100,9 +100,9 @@ function drawBoundingBoxes(ctx, detections, roiPolygon) {
     // Draw ROI polygon if present
     if (roiPolygon && roiPolygon.length >= 3) {
         ctx.save();
-        ctx.strokeStyle = '#f97316';
+        ctx.strokeStyle = '#2563eb';
         ctx.lineWidth = 3;
-        ctx.fillStyle = 'rgba(249, 115, 22, 0.15)';
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.15)';
         ctx.beginPath();
         ctx.moveTo(roiPolygon[0][0], roiPolygon[0][1]);
         for (let i = 1; i < roiPolygon.length; i++) {
@@ -210,10 +210,10 @@ async function captureAndDetect() {
 // ─────────────────────────── ROI & Upload Functions ────────────────
 function setRoiMode(mode) {
     roiMode = mode;
-    document.getElementById('btnRoiPolygon')?.classList.toggle('bg-orange-50', mode === 'polygon');
-    document.getElementById('btnRoiPolygon')?.classList.toggle('text-orange-600', mode === 'polygon');
-    document.getElementById('btnRoiBox')?.classList.toggle('bg-orange-50', mode === 'box');
-    document.getElementById('btnRoiBox')?.classList.toggle('text-orange-600', mode === 'box');
+    document.getElementById('btnRoiPolygon')?.classList.toggle('bg-blue-50', mode === 'polygon');
+    document.getElementById('btnRoiPolygon')?.classList.toggle('text-blue-900', mode === 'polygon');
+    document.getElementById('btnRoiBox')?.classList.toggle('bg-blue-50', mode === 'box');
+    document.getElementById('btnRoiBox')?.classList.toggle('text-blue-900', mode === 'box');
 }
 
 function clearRoi() {
@@ -238,7 +238,7 @@ function updateRoiIndicator() {
 
 function handleDrop(e) {
     e.preventDefault();
-    document.getElementById('dropZone')?.classList.remove('border-orange-500');
+    document.getElementById('dropZone')?.classList.remove('border-blue-800');
     if (e.dataTransfer?.files?.length > 0) {
         processUploadedImage(e.dataTransfer.files[0]);
     }
@@ -335,9 +335,9 @@ function redrawRoiCanvas() {
     if (roiPoints.length < 2) return;
 
     ctx.save();
-    ctx.strokeStyle = '#f59e0b';
+    ctx.strokeStyle = '#1e3a8a';
     ctx.lineWidth = Math.max(3, Math.round(canvas.width / 400));
-    ctx.fillStyle = 'rgba(245, 158, 11, 0.20)';
+    ctx.fillStyle = 'rgba(30, 58, 138, 0.18)';
 
     ctx.beginPath();
     ctx.moveTo(roiPoints[0][0], roiPoints[0][1]);
@@ -351,7 +351,7 @@ function redrawRoiCanvas() {
     ctx.stroke();
 
     // Draw vertex handles
-    ctx.fillStyle = '#ea580c';
+    ctx.fillStyle = '#1e3a8a';
     for (const pt of roiPoints) {
         ctx.beginPath();
         ctx.arc(pt[0], pt[1], Math.max(4, Math.round(canvas.width / 200)), 0, 2 * Math.PI);

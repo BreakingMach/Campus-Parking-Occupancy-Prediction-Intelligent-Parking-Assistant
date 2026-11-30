@@ -18,7 +18,7 @@
                 return;
             }
             list.innerHTML = overrides.map(o => `
-                <li class="flex items-start justify-between gap-3 p-2.5 rounded-xl border ${o.status === 'CLOSED' ? 'bg-slate-100 border-slate-300' : 'bg-rose-50 border-rose-200'}">
+                <li class="flex items-start justify-between gap-3 p-2.5 rounded-md border ${o.status === 'CLOSED' ? 'bg-slate-100 border-slate-300' : 'bg-rose-50 border-rose-200'}">
                     <div>
                         <div class="font-bold text-slate-800">${esc(o.zone_name)} <span class="ml-1 text-[10px] uppercase tracking-wider ${o.status === 'CLOSED' ? 'text-slate-600' : 'text-rose-700'}">${esc(o.status)}</span></div>
                         <div class="text-slate-500">${o.reason ? esc(o.reason) + ' · ' : ''}by ${esc(o.set_by)} · ${o.expires_at ? 'until ' + esc(window.formatWhen(o.expires_at)) : 'until cleared'}</div>
@@ -67,7 +67,7 @@
             }
             const canResolve = window.hasPerm('resolve_reports');
             list.innerHTML = data.reports.map(r => `
-                <li class="p-2.5 rounded-xl border ${r.status === 'open' ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'}">
+                <li class="p-2.5 rounded-md border ${r.status === 'open' ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'}">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <div class="font-bold text-slate-800">${esc(r.category_label)}${r.vehicle_number ? ` · <span class="font-mono">${esc(r.vehicle_number)}</span>` : ''}</div>

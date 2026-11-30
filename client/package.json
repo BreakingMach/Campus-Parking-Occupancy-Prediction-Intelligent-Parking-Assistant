@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:shader": "vite build --config vite.shader.config.ts",
     "preview": "vite preview"
   },
   "dependencies": {
