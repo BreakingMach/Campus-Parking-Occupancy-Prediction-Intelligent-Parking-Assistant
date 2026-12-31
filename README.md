@@ -5,20 +5,20 @@
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-ali1131%2Fcampus--parking-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/ali1131/campus-parking)
 [![Render Deployment](https://img.shields.io/badge/Render-Docker%20Live-46E3B7?logo=render&logoColor=white)](https://render.com)
 [![Ultralytics](https://img.shields.io/badge/YOLO-v8%20%7C%20v26%20ONNX-orange.svg)](https://ultralytics.com)
-[![FastAPI](https://img.shields.io/badge/FastAPI-v0.115-009688.svg)](https://fastapi.tiangolo.com)
-[![HTML5/Tailwind](https://img.shields.io/badge/Frontend-TailwindCSS%20%7C%20Chart.js-38B2AC.svg)](https://tailwindcss.com)
-[![XGBoost](https://img.shields.io/badge/XGBoost-v2.1-red.svg)](https://xgboost.readthedocs.io/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-v0.163.2-009688.svg)](https://fastapi.tiangolo.com)
+[![HTML5/Tailwind](https://img.shields.io/badge/Frontend-React%20%7C%20TailwindCSS%20%7C%20Chart.js-38B2AC.svg)](https://tailwindcss.com)
+[![XGBoost](https://img.shields.io/badge/XGBoost-v3.4.1-red.svg)](https://xgboost.readthedocs.io/)
 [![SHAP](https://img.shields.io/badge/Explainability-TreeSHAP-brightgreen.svg)](https://shap.readthedocs.io/)
 
 ---
 
 ## 1. Project Overview
 
-This project delivers an end-to-end Machine Learning, Computer Vision, and Decision Support system for parking management across the 600-acre Lovely Professional University (LPU) campus in Phagwara, Punjab.
+This LPU team research prototype combines Machine Learning, Computer Vision, and Decision Support for parking management across campus grounds in Phagwara, Punjab. Forecasting and recommendation benchmarks use simulated occupancy data; they are not evidence of real-world deployment accuracy.
 
 Unlike traditional marked-stall sensor systems, this architecture addresses **open, unstructured campus grounds** using:
-1. **Perception**: Fine-tuned YOLO (`best.pt`, mAP50=91.6%) and Pretrained YOLO (`yolo26l.pt`), with an in-browser ONNX Runtime Web model (`yolo26l.onnx`) running via WebGPU/WASM for zero-server-cost live camera inference. Features Ground-Contact Point Jordan Ray-Casting Point-in-Polygon (PIP), cross-camera Global Spatial NMS ($d < 2.5\text{m}$), and OpenCV pre-inference quality diagnostics (blur, underexposure, glare).
-2. **Zero-Leakage Time-Series Pipeline**: Multi-horizon forecasting ($+15, +30, +60$ min, interpolated to any arrival time) with a chronological 70/15/15 split (1 h purge buffer) and 41 causal features: sin/cos time, zone identity, lags ($t-15 \dots t-60$), velocity, shifted rolling statistics, a leave-one-week-out **normal-day profile** per zone and time of week, and what is already known about the *arrival* time (events, exams, holidays, distance to a lecture bell). Calendar data comes from the admin-managed campus calendar. All preprocessing lives in one persisted scikit-learn `Pipeline`/`ColumnTransformer`; hyperparameters are in `configs/model_config.yaml` (Optuna-tuned overrides in `configs/tuned_params.yaml`). Design, evidence and limits: [`docs/FORECASTING.md`](docs/FORECASTING.md).
+1. **Perception**: Fine-tuned YOLO (`best.pt`, mAP50=91.6%) and Pretrained YOLO (`yolo26l.pt`), with an in-browser ONNX Runtime Web model (`yolo26l.onnx`) running via WebGPU/WASM for live camera inference without server-side GPU processing. Features Ground-Contact Point Jordan Ray-Casting Point-in-Polygon (PIP), cross-camera Global Spatial NMS ($d < 2.5\text{m}$), and OpenCV pre-inference quality diagnostics (blur, underexposure, glare).
+2. **Chronologically Evaluated Time-Series Pipeline**: Multi-horizon forecasting ($+15, +30, +60$ min, interpolated to any arrival time) with a chronological 70/15/15 split (1 h purge buffer) and 41 causal features: sin/cos time, zone identity, lags ($t-15 \dots t-60$), velocity, shifted rolling statistics, a leave-one-week-out **normal-day profile** per zone and time of week, and what is already known about the *arrival* time (events, exams, holidays, distance to a lecture bell). Calendar data comes from the admin-managed campus calendar. All preprocessing lives in one persisted scikit-learn `Pipeline`/`ColumnTransformer`; hyperparameters are in `configs/model_config.yaml` (Optuna-tuned overrides in `configs/tuned_params.yaml`). Design, evidence and limits: [`docs/FORECASTING.md`](docs/FORECASTING.md).
 3. **Multi-Model Comparative Benchmarking**: Persistence, normal-day-profile and zone-aware Seasonal Mean baselines, Ridge, Random Forest (bagging) and XGBoost (boosting), compared with `experiments/forecast_ablation.py`; boosting wins and a bagging blend adds nothing. Hyperparameters were Bayesian-tuned (Optuna TPE) on the earlier dataset with `TimeSeriesSplit` cross-validation; an optional `GridSearchCV` runner is kept in `models/train.py --grid-search`.
 4. **Dual-Head Architecture**: Multi-horizon count regressor plus a Saturation Classifier ($P(\text{Occ} \ge 90\%)$) using `scale_pos_weight` and isotonic probability calibration on the validation period.
 5. **Uncertainty & Demand Forecasting**: Calibrated 80% ranges (held-out coverage 0.79-0.80, 0.82-0.89 during events), the **chance of a free slot on arrival** (Brier 0.012-0.016 vs 0.056 for the base rate), and a calendar-only demand forecaster for days-ahead planning that applies the campus calendar automatically.
@@ -26,27 +26,21 @@ Unlike traditional marked-stall sensor systems, this architecture addresses **op
 7. **Error Analysis & Diagnostics**: Residuals vs. fitted, Q-Q plots, per-zone / per-hour / per-regime error tables, worst-case review and classifier calibration.
 8. **Anti-Herding Traffic Dispersion**: A softmax lead-zone selector among near-tied lots plus a real-time `InFlightDispatchTracker` (15-minute TTL, 35% capacity cap) fed by `POST /api/navigate`.
 9. **Data Collection & Ingestion**: SQLite store of per-camera counts, summed per zone, with `POST /api/ingest` and an exporter that writes real observations in the training schema.
-10. **Full-Stack Containerized Microservice**: Asynchronous **FastAPI** backend with SlowAPI rate limiting, serving responsive multi-page **TailwindCSS & Chart.js** interfaces (admin alerts, heatmaps, 7-day demand outlook, zone usage profiles). Containerized with **Docker**, published to **Docker Hub** (`ali1131/campus-parking`), and deployed as a live cloud service on **Render**.
+10. **Full-Stack Containerized Microservice**: Asynchronous **FastAPI** backend with SlowAPI rate limiting, serving responsive multi-page **TailwindCSS & Chart.js** interfaces (admin alerts, heatmaps, 7-day demand outlook, zone usage profiles). The redesigned React/TypeScript frontend in `client/` uses Vite, TailwindCSS, role-aware navigation and an animated PredictiveArcCanvas background; the FastAPI-rendered pages also mount the compiled shader. Containerized with **Docker**, with Docker Hub image and Render deployment instructions below.
 11. **Presentation Mode (Zero-Hustle Demo)**: A 1-click auto-login persona suite directly on the `/login` screen for instant live presentation across Student, Faculty, Warden, Guard, Vendor, and Admin roles without manual credential typing.
 
 ---
 
-## 2. Presentation & Live Demo Guide (1-Click Auto-Login)
+## 2. Isolated Presentation & Demo Guide
 
-For academic evaluations, presentations, and viva demonstrations, the login screen (`/login`) includes **1-Click Presentation Personas**. Clicking any persona instantly autofills credentials and signs in directly to their tailored view.
+The login interface supports presentation personas spanning driver, faculty, warden, security, vendor and administrator roles. Use a local, isolated instance populated only with synthetic data to demonstrate role-based navigation and the forecasting and vision workflows. See [Access control](docs/ACCESS_CONTROL.md) for the role and permission architecture.
 
-All presentation demo accounts share the universal demo password: **`CampusPass@2026`** (no forced password change on first login, active and unlocked out of the box).
+1. Start the application on a local machine using the Quick Start below.
+2. Provision separate demonstration accounts locally with the project maintainer; use unique passwords and share them privately.
+3. Demonstrate driver recommendations, forecast analytics and the vision studio with synthetic or consented test data.
+4. Keep privileged demonstrations offline and do not expose operational credentials or admin access to public visitors.
 
-| Persona | Primary ID | Quick Alias | Role / Department | Landing View & Capabilities |
-| :--- | :--- | :--- | :--- | :--- |
-| 🎓 **Student** | `12301234` | `student` | Aarav Sharma · School of CSE | Auto-redirects to `/` (Driver View) personalized for **Block 26 (School of CSE)** with live walking distances |
-| 👨‍🏫 **Faculty** | `26541` | `faculty` | Dr. Meera Kapoor · Admin / Prof | Auto-redirects to `/` (Driver View) personalized for **Block 1 (Central Administration)** |
-| 🏢 **Hostel Warden** | `W-BH2-01` | `warden` | Rajinder Singh · Boys Hostel 2 | Auto-redirects to `/admin` (Estate Console) with hostel zone overrides (`FULL`, `CLOSED`) and violation reports |
-| 👮 **Security Guard** | `G-GATE-03` | `guard` | Harpreet Kaur · Gate Security | Auto-redirects to `/admin` (Estate Console) for live gate telemetry, incident logging, and violations |
-| ⚡ **Administrator** | `admin` | `admin` | Chief Parking Administrator | Auto-redirects to `/admin` with **full master access** across all 8 modules (Cameras & ROI, YOLO Vision, Analytics, Users, Calendar) |
-| 🚚 **Vendor** | `V-CANTEEN-07` | `vendor` | Punjab Caterers · MB Food Square | Auto-redirects to `/` (Driver View) with delivery bay parking access |
-
-> **Presentation Tip:** You can also manually type either the primary ID (e.g. `12301234`) or the short alias (e.g. `student`) with password `CampusPass@2026`. The login rate limit is configured to 60 requests/minute to allow rapid persona switching during live demonstrations.
+> **Deployment safety:** The current startup code seeds demo accounts independently of whether the demo cards are shown. Setting `DEMO_LOGINS=off` alone does not secure a deployment. Disable demo account provisioning and revoke shared accounts/sessions before exposing real data or administration. Previously committed credentials may remain in Git history; removing them from this README does not rotate or invalidate them.
 
 ---
 
@@ -109,7 +103,7 @@ pip install -r requirements.txt       # Lean runtime (FastAPI, dashboards, ML in
 
 ### Launch FastAPI Server Locally
 ```bash
-python -m uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 Open **`http://localhost:8000/login`** in your browser. Everyone signs in at `/login` with 1-click presentation personas or individual credentials:
 - **Driver Assistant**: `http://localhost:8000/` (arrival-time slider, chance of a free slot per ground, walking distance ranking, computed arrival tips, anti-herding dispatch).
@@ -121,11 +115,23 @@ Open **`http://localhost:8000/login`** in your browser. Everyone signs in at `/l
 - **Campus Topology & Heatmap**: `http://localhost:8000/zones` (Live 12-zone congestion heatmap grid, grounds directory and per-zone usage profiles).
 - **Interactive REST Swagger**: `http://localhost:8000/docs`.
 
+### Develop the redesigned React frontend
+
+With the FastAPI backend running on port 8000, open a second terminal:
+
+```bash
+cd client
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000/`. Vite proxies `/api` requests to the local backend. `npm run build` builds the standalone client; `npm run build:shader` compiles the animated background into `public/static/shader/` for the FastAPI-served interface. Neither client build is required just to start the existing FastAPI-rendered pages.
+
 ---
 
 ## 6. Docker Containerization & Cloud Deployment (Docker Hub & Render)
 
-The entire system is containerized with Docker, optimized for low memory footprints (~310 MB RAM resident), and deployed as a live cloud microservice.
+The system includes Docker deployment targets optimized for a lean runtime (the documented measurement is ~310 MB RAM resident). The configuration supports a Docker Hub image or a Render Blueprint; a current publicly accessible deployment has not been verified here.
 
 ### A. Docker Image Build & Local Run
 Build using the optimized Linux x86_64 target:
@@ -149,9 +155,7 @@ Image repository: **[hub.docker.com/r/ali1131/campus-parking](https://hub.docker
 1. In the **Render Dashboard**, select **New +** $\rightarrow$ **Web Service**.
 2. Choose **Existing Image** (Docker Hub) and input: `ali1131/campus-parking:latest`.
 3. Set the Health Check path to `/api/health`.
-4. (Optional) Set environment variables:
-   - `DEMO_LOGINS=on` (Enables presentation demo cards)
-   - `LOGIN_RATE_LIMIT=60/minute`
+4. Configure secure environment settings and storage as described in [DOCKER.md](DOCKER.md). Only use demonstration personas in an isolated presentation environment; review the demo safety note above. The Render Blueprint (`render.yaml`) includes persistent SQLite storage on a paid plan; free instances have ephemeral storage.
 5. Click **Deploy Web Service**. Render pulls directly from Docker Hub and starts the service without build timeouts!
 
 ---
@@ -198,7 +202,7 @@ pytest tests/ -v
 - `GET /api/demand-forecast?days=7&zone_id=ZONE_MAINPARK_NORTH`: 7-day peak occupancy planner with exam/event what-if parameters.
 - `GET /api/heatmap?kind=zone_hour|zone_week|forecast`: Congestion heatmap matrices.
 - `POST /api/ingest`: Ingestion endpoint for camera counts with optional `X-API-Key`.
-- `POST /api/detect-image`: YOLO detection with quality diagnostics.
+- `POST /api/detect-image`: server-side YOLO detection with quality diagnostics (requires full vision dependencies; lean deployments use browser-side ONNX inference).
 
 ---
 
@@ -207,7 +211,7 @@ pytest tests/ -v
 - **Occupancy Time Series:** Simulated baseline dataset (12 zones, 5-minute cadence, 18 weeks). Real counts replace it dynamically through `POST /api/ingest`. `python -m scripts.simulate_ingest` feeds real-time simulated counts for testing.
 - **Vision Data & In-Browser Inference:** Pretrained YOLOv8 / YOLO26l models converted to ONNX format. The client-side browser inference (`client_yolo.js`) executes directly via WebAssembly/WebGPU, eliminating server GPU bottlenecks.
 - **Serving Architecture:** `/api/recommendations` and `/api/snapshot` query rolling observation history rehydrated into memory at startup. Live streams, stale fallbacks, and frozen stream detection are monitored automatically.
-- **Active Progress:** The application is fully containerized and hosted on Render via Docker Hub (`ali1131/campus-parking:latest`). Ingestion pipelines are ready for live RTSP campus camera feeds.
+- **Active Progress:** The application includes a containerized serving workflow with a Docker Hub image (`ali1131/campus-parking:latest`) and Render configuration. The ingestion API accepts camera observations; measured performance on real campus feeds remains to be established.
 
 ---
 
